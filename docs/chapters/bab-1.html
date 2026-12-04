@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>2&nbsp; practicum 10: Konsep dan Uji Hipotesis – Buku Statistika</title>
+<title>1&nbsp; practicum 10: Konsep dan Uji Hipotesis – Buku Statistika</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -72,8 +72,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/bab-3.html" rel="next">
-<link href="../chapters/bab-2.html" rel="prev">
+<link href="../chapters/bab-2.html" rel="next">
+<link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-1.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/bab-1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -195,14 +195,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/bab-2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Practicum 9: Sampling Distribution dan Estimasi</span></span></a>
+  <a href="../chapters/bab-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/bab-1.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></span></a>
+  <a href="../chapters/bab-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Practicum 9: Sampling Distribution dan Estimasi</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -227,59 +227,59 @@ window.Quarto = {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#logika-uji-hipotesis" id="toc-logika-uji-hipotesis" class="nav-link active" data-scroll-target="#logika-uji-hipotesis"><span class="header-section-number">2.1</span> Logika Uji Hipotesis</a>
+  <li><a href="#logika-uji-hipotesis" id="toc-logika-uji-hipotesis" class="nav-link active" data-scroll-target="#logika-uji-hipotesis"><span class="header-section-number">1.1</span> Logika Uji Hipotesis</a>
   <ul class="collapse">
-  <li><a href="#ilustrasi-apakah-mesin-pengisi-masih-tepat" id="toc-ilustrasi-apakah-mesin-pengisi-masih-tepat" class="nav-link" data-scroll-target="#ilustrasi-apakah-mesin-pengisi-masih-tepat"><span class="header-section-number">2.1.1</span> Ilustrasi: Apakah Mesin Pengisi Masih Tepat?</a></li>
+  <li><a href="#ilustrasi-apakah-mesin-pengisi-masih-tepat" id="toc-ilustrasi-apakah-mesin-pengisi-masih-tepat" class="nav-link" data-scroll-target="#ilustrasi-apakah-mesin-pengisi-masih-tepat"><span class="header-section-number">1.1.1</span> Ilustrasi: Apakah Mesin Pengisi Masih Tepat?</a></li>
   </ul></li>
-  <li><a href="#merumuskan-hipotesis" id="toc-merumuskan-hipotesis" class="nav-link" data-scroll-target="#merumuskan-hipotesis"><span class="header-section-number">2.2</span> Merumuskan Hipotesis</a>
+  <li><a href="#merumuskan-hipotesis" id="toc-merumuskan-hipotesis" class="nav-link" data-scroll-target="#merumuskan-hipotesis"><span class="header-section-number">1.2</span> Merumuskan Hipotesis</a>
   <ul class="collapse">
-  <li><a href="#hipotesis-nol-dan-alternatif" id="toc-hipotesis-nol-dan-alternatif" class="nav-link" data-scroll-target="#hipotesis-nol-dan-alternatif"><span class="header-section-number">2.2.1</span> Hipotesis Nol dan Alternatif</a></li>
-  <li><a href="#tiga-bentuk-hipotesis" id="toc-tiga-bentuk-hipotesis" class="nav-link" data-scroll-target="#tiga-bentuk-hipotesis"><span class="header-section-number">2.2.2</span> Tiga Bentuk Hipotesis</a></li>
-  <li><a href="#menerjemahkan-kalimat-menjadi-hipotesis" id="toc-menerjemahkan-kalimat-menjadi-hipotesis" class="nav-link" data-scroll-target="#menerjemahkan-kalimat-menjadi-hipotesis"><span class="header-section-number">2.2.3</span> Menerjemahkan Kalimat Menjadi Hipotesis</a></li>
+  <li><a href="#hipotesis-nol-dan-alternatif" id="toc-hipotesis-nol-dan-alternatif" class="nav-link" data-scroll-target="#hipotesis-nol-dan-alternatif"><span class="header-section-number">1.2.1</span> Hipotesis Nol dan Alternatif</a></li>
+  <li><a href="#tiga-bentuk-hipotesis" id="toc-tiga-bentuk-hipotesis" class="nav-link" data-scroll-target="#tiga-bentuk-hipotesis"><span class="header-section-number">1.2.2</span> Tiga Bentuk Hipotesis</a></li>
+  <li><a href="#menerjemahkan-kalimat-menjadi-hipotesis" id="toc-menerjemahkan-kalimat-menjadi-hipotesis" class="nav-link" data-scroll-target="#menerjemahkan-kalimat-menjadi-hipotesis"><span class="header-section-number">1.2.3</span> Menerjemahkan Kalimat Menjadi Hipotesis</a></li>
   </ul></li>
-  <li><a href="#komponen-uji-hipotesis" id="toc-komponen-uji-hipotesis" class="nav-link" data-scroll-target="#komponen-uji-hipotesis"><span class="header-section-number">2.3</span> Komponen Uji Hipotesis</a>
+  <li><a href="#komponen-uji-hipotesis" id="toc-komponen-uji-hipotesis" class="nav-link" data-scroll-target="#komponen-uji-hipotesis"><span class="header-section-number">1.3</span> Komponen Uji Hipotesis</a>
   <ul class="collapse">
-  <li><a href="#tingkat-signifikansi-α" id="toc-tingkat-signifikansi-α" class="nav-link" data-scroll-target="#tingkat-signifikansi-α"><span class="header-section-number">2.3.1</span> Tingkat Signifikansi (α)</a></li>
-  <li><a href="#statistik-uji" id="toc-statistik-uji" class="nav-link" data-scroll-target="#statistik-uji"><span class="header-section-number">2.3.2</span> Statistik Uji</a></li>
-  <li><a href="#nilai-kritis-dan-daerah-penolakan" id="toc-nilai-kritis-dan-daerah-penolakan" class="nav-link" data-scroll-target="#nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">2.3.3</span> Nilai Kritis dan Daerah Penolakan</a></li>
-  <li><a href="#p-value" id="toc-p-value" class="nav-link" data-scroll-target="#p-value"><span class="header-section-number">2.3.4</span> P-Value</a></li>
-  <li><a href="#keputusan-dua-pendekatan-yang-setara" id="toc-keputusan-dua-pendekatan-yang-setara" class="nav-link" data-scroll-target="#keputusan-dua-pendekatan-yang-setara"><span class="header-section-number">2.3.5</span> Keputusan: Dua Pendekatan yang Setara</a></li>
+  <li><a href="#tingkat-signifikansi-α" id="toc-tingkat-signifikansi-α" class="nav-link" data-scroll-target="#tingkat-signifikansi-α"><span class="header-section-number">1.3.1</span> Tingkat Signifikansi (α)</a></li>
+  <li><a href="#statistik-uji" id="toc-statistik-uji" class="nav-link" data-scroll-target="#statistik-uji"><span class="header-section-number">1.3.2</span> Statistik Uji</a></li>
+  <li><a href="#nilai-kritis-dan-daerah-penolakan" id="toc-nilai-kritis-dan-daerah-penolakan" class="nav-link" data-scroll-target="#nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">1.3.3</span> Nilai Kritis dan Daerah Penolakan</a></li>
+  <li><a href="#p-value" id="toc-p-value" class="nav-link" data-scroll-target="#p-value"><span class="header-section-number">1.3.4</span> P-Value</a></li>
+  <li><a href="#keputusan-dua-pendekatan-yang-setara" id="toc-keputusan-dua-pendekatan-yang-setara" class="nav-link" data-scroll-target="#keputusan-dua-pendekatan-yang-setara"><span class="header-section-number">1.3.5</span> Keputusan: Dua Pendekatan yang Setara</a></li>
   </ul></li>
-  <li><a href="#prosedur-lima-langkah" id="toc-prosedur-lima-langkah" class="nav-link" data-scroll-target="#prosedur-lima-langkah"><span class="header-section-number">2.4</span> Prosedur Lima Langkah</a>
+  <li><a href="#prosedur-lima-langkah" id="toc-prosedur-lima-langkah" class="nav-link" data-scroll-target="#prosedur-lima-langkah"><span class="header-section-number">1.4</span> Prosedur Lima Langkah</a>
   <ul class="collapse">
-  <li><a href="#contoh-1-dua-arah-mesin-pengisi-kopi" id="toc-contoh-1-dua-arah-mesin-pengisi-kopi" class="nav-link" data-scroll-target="#contoh-1-dua-arah-mesin-pengisi-kopi"><span class="header-section-number">2.4.1</span> Contoh 1 (Dua Arah): Mesin Pengisi Kopi</a></li>
-  <li><a href="#contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" id="toc-contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" class="nav-link" data-scroll-target="#contoh-2-satu-arah-kanan-klaim-waktu-pengiriman"><span class="header-section-number">2.4.2</span> Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman</a></li>
+  <li><a href="#contoh-1-dua-arah-mesin-pengisi-kopi" id="toc-contoh-1-dua-arah-mesin-pengisi-kopi" class="nav-link" data-scroll-target="#contoh-1-dua-arah-mesin-pengisi-kopi"><span class="header-section-number">1.4.1</span> Contoh 1 (Dua Arah): Mesin Pengisi Kopi</a></li>
+  <li><a href="#contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" id="toc-contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" class="nav-link" data-scroll-target="#contoh-2-satu-arah-kanan-klaim-waktu-pengiriman"><span class="header-section-number">1.4.2</span> Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman</a></li>
   </ul></li>
-  <li><a href="#hubungan-uji-dua-arah-dan-selang-kepercayaan" id="toc-hubungan-uji-dua-arah-dan-selang-kepercayaan" class="nav-link" data-scroll-target="#hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">2.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</a></li>
-  <li><a href="#kesalahan-tipe-i-tipe-ii-dan-power" id="toc-kesalahan-tipe-i-tipe-ii-dan-power" class="nav-link" data-scroll-target="#kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">2.6</span> Kesalahan Tipe I, Tipe II, dan Power</a>
+  <li><a href="#hubungan-uji-dua-arah-dan-selang-kepercayaan" id="toc-hubungan-uji-dua-arah-dan-selang-kepercayaan" class="nav-link" data-scroll-target="#hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">1.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</a></li>
+  <li><a href="#kesalahan-tipe-i-tipe-ii-dan-power" id="toc-kesalahan-tipe-i-tipe-ii-dan-power" class="nav-link" data-scroll-target="#kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">1.6</span> Kesalahan Tipe I, Tipe II, dan Power</a>
   <ul class="collapse">
-  <li><a href="#tabel-keputusan" id="toc-tabel-keputusan" class="nav-link" data-scroll-target="#tabel-keputusan"><span class="header-section-number">2.6.1</span> Tabel Keputusan</a></li>
-  <li><a href="#simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" id="toc-simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" class="nav-link" data-scroll-target="#simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu"><span class="header-section-number">2.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar α dari Waktu</a></li>
-  <li><a href="#simulasi-kesalahan-tipe-ii-dan-power" id="toc-simulasi-kesalahan-tipe-ii-dan-power" class="nav-link" data-scroll-target="#simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">2.6.3</span> Simulasi: Kesalahan Tipe II dan Power</a></li>
-  <li><a href="#kurva-power-faktor-yang-memengaruhi" id="toc-kurva-power-faktor-yang-memengaruhi" class="nav-link" data-scroll-target="#kurva-power-faktor-yang-memengaruhi"><span class="header-section-number">2.6.4</span> Kurva Power: Faktor yang Memengaruhi</a></li>
+  <li><a href="#tabel-keputusan" id="toc-tabel-keputusan" class="nav-link" data-scroll-target="#tabel-keputusan"><span class="header-section-number">1.6.1</span> Tabel Keputusan</a></li>
+  <li><a href="#simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" id="toc-simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" class="nav-link" data-scroll-target="#simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu"><span class="header-section-number">1.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar α dari Waktu</a></li>
+  <li><a href="#simulasi-kesalahan-tipe-ii-dan-power" id="toc-simulasi-kesalahan-tipe-ii-dan-power" class="nav-link" data-scroll-target="#simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">1.6.3</span> Simulasi: Kesalahan Tipe II dan Power</a></li>
+  <li><a href="#kurva-power-faktor-yang-memengaruhi" id="toc-kurva-power-faktor-yang-memengaruhi" class="nav-link" data-scroll-target="#kurva-power-faktor-yang-memengaruhi"><span class="header-section-number">1.6.4</span> Kurva Power: Faktor yang Memengaruhi</a></li>
   </ul></li>
-  <li><a href="#menafsirkan-hasil-uji-dengan-bijak" id="toc-menafsirkan-hasil-uji-dengan-bijak" class="nav-link" data-scroll-target="#menafsirkan-hasil-uji-dengan-bijak"><span class="header-section-number">2.7</span> Menafsirkan Hasil Uji dengan Bijak</a>
+  <li><a href="#menafsirkan-hasil-uji-dengan-bijak" id="toc-menafsirkan-hasil-uji-dengan-bijak" class="nav-link" data-scroll-target="#menafsirkan-hasil-uji-dengan-bijak"><span class="header-section-number">1.7</span> Menafsirkan Hasil Uji dengan Bijak</a>
   <ul class="collapse">
-  <li><a href="#signifikansi-statistik-vs-signifikansi-praktis" id="toc-signifikansi-statistik-vs-signifikansi-praktis" class="nav-link" data-scroll-target="#signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">2.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</a></li>
-  <li><a href="#miskonsepsi-tentang-p-value" id="toc-miskonsepsi-tentang-p-value" class="nav-link" data-scroll-target="#miskonsepsi-tentang-p-value"><span class="header-section-number">2.7.2</span> Miskonsepsi tentang P-Value</a></li>
-  <li><a href="#bahaya-uji-berganda-p-hacking" id="toc-bahaya-uji-berganda-p-hacking" class="nav-link" data-scroll-target="#bahaya-uji-berganda-p-hacking"><span class="header-section-number">2.7.3</span> Bahaya Uji Berganda (P-Hacking)</a></li>
+  <li><a href="#signifikansi-statistik-vs-signifikansi-praktis" id="toc-signifikansi-statistik-vs-signifikansi-praktis" class="nav-link" data-scroll-target="#signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">1.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</a></li>
+  <li><a href="#miskonsepsi-tentang-p-value" id="toc-miskonsepsi-tentang-p-value" class="nav-link" data-scroll-target="#miskonsepsi-tentang-p-value"><span class="header-section-number">1.7.2</span> Miskonsepsi tentang P-Value</a></li>
+  <li><a href="#bahaya-uji-berganda-p-hacking" id="toc-bahaya-uji-berganda-p-hacking" class="nav-link" data-scroll-target="#bahaya-uji-berganda-p-hacking"><span class="header-section-number">1.7.3</span> Bahaya Uji Berganda (P-Hacking)</a></li>
   </ul></li>
-  <li><a href="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" id="toc-studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">2.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</a>
+  <li><a href="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" id="toc-studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">1.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</a>
   <ul class="collapse">
-  <li><a href="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" id="toc-langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="nav-link" data-scroll-target="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">2.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</a></li>
-  <li><a href="#langkah-24-menjalankan-kedua-rumusan" id="toc-langkah-24-menjalankan-kedua-rumusan" class="nav-link" data-scroll-target="#langkah-24-menjalankan-kedua-rumusan"><span class="header-section-number">2.8.2</span> Langkah 2–4: Menjalankan Kedua Rumusan</a></li>
-  <li><a href="#langkah-5-konsekuensi-kesalahan" id="toc-langkah-5-konsekuensi-kesalahan" class="nav-link" data-scroll-target="#langkah-5-konsekuensi-kesalahan"><span class="header-section-number">2.8.3</span> Langkah 5: Konsekuensi Kesalahan</a></li>
-  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">2.8.4</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  <li><a href="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" id="toc-langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="nav-link" data-scroll-target="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">1.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</a></li>
+  <li><a href="#langkah-24-menjalankan-kedua-rumusan" id="toc-langkah-24-menjalankan-kedua-rumusan" class="nav-link" data-scroll-target="#langkah-24-menjalankan-kedua-rumusan"><span class="header-section-number">1.8.2</span> Langkah 2–4: Menjalankan Kedua Rumusan</a></li>
+  <li><a href="#langkah-5-konsekuensi-kesalahan" id="toc-langkah-5-konsekuensi-kesalahan" class="nav-link" data-scroll-target="#langkah-5-konsekuensi-kesalahan"><span class="header-section-number">1.8.3</span> Langkah 5: Konsekuensi Kesalahan</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">1.8.4</span> Pertanyaan Diskusi dan Jawaban</a></li>
   </ul></li>
-  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">2.9</span> Latihan Mandiri</a>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">1.9</span> Latihan Mandiri</a>
   <ul class="collapse">
-  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">2.9.1</span> Latihan Tambahan (Self-Check)</a></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">1.9.1</span> Latihan Tambahan (Self-Check)</a></li>
   </ul></li>
-  <li><a href="#kesalahan-umum-dalam-uji-hipotesis" id="toc-kesalahan-umum-dalam-uji-hipotesis" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">2.10</span> Kesalahan Umum dalam Uji Hipotesis</a></li>
-  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">2.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
-  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">2.12</span> Glosarium Istilah</a></li>
-  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">2.13</span> Rangkuman dan Kesimpulan</a></li>
-  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">2.14</span> Referensi Pendukung</a></li>
+  <li><a href="#kesalahan-umum-dalam-uji-hipotesis" id="toc-kesalahan-umum-dalam-uji-hipotesis" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">1.10</span> Kesalahan Umum dalam Uji Hipotesis</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">1.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">1.12</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">1.13</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">1.14</span> Referensi Pendukung</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/gotoubonnohanayome-wq/Buku-Statistika.git/edit/main/chapters/bab-1.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/gotoubonnohanayome-wq/Buku-Statistika.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -288,7 +288,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></h1>
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">practicum 10: Konsep dan Uji Hipotesis</span></h1>
 </div>
 
 
@@ -305,8 +305,8 @@ window.Quarto = {
 </header>
 
 
-<section id="logika-uji-hipotesis" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="logika-uji-hipotesis"><span class="header-section-number">2.1</span> Logika Uji Hipotesis</h2>
+<section id="logika-uji-hipotesis" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="logika-uji-hipotesis"><span class="header-section-number">1.1</span> Logika Uji Hipotesis</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Pengadilan Uji Hipotesis</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -395,8 +395,8 @@ window.Quarto = {
 </table>
 </div>
 </div>
-<section id="ilustrasi-apakah-mesin-pengisi-masih-tepat" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="ilustrasi-apakah-mesin-pengisi-masih-tepat"><span class="header-section-number">2.1.1</span> Ilustrasi: Apakah Mesin Pengisi Masih Tepat?</h3>
+<section id="ilustrasi-apakah-mesin-pengisi-masih-tepat" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="ilustrasi-apakah-mesin-pengisi-masih-tepat"><span class="header-section-number">1.1.1</span> Ilustrasi: Apakah Mesin Pengisi Masih Tepat?</h3>
 <p>Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata 250 gram dengan σ = 6 gram. Sampel 36 kemasan menghasilkan ̄x = 247,6 gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling? Jika mesin benar (μ = 250), maka menurut CLT ̄x ∼ N(250, 6/√36 = 1). Kita lihat seberapa “jauh” 247,6 dari distribusi tersebut:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulasi Distribusi Sampling Rata-rata</span></span>
@@ -452,10 +452,10 @@ window.Quarto = {
 <p>Jika mesin benar, rata-rata yang meleset 2,4 gram atau lebih (ke arah mana pun) hanya terjadi sekitar 1.6% dari waktu. Angka inilah yang disebut p-value. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.</p>
 </section>
 </section>
-<section id="merumuskan-hipotesis" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="merumuskan-hipotesis"><span class="header-section-number">2.2</span> Merumuskan Hipotesis</h2>
-<section id="hipotesis-nol-dan-alternatif" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="hipotesis-nol-dan-alternatif"><span class="header-section-number">2.2.1</span> Hipotesis Nol dan Alternatif</h3>
+<section id="merumuskan-hipotesis" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="merumuskan-hipotesis"><span class="header-section-number">1.2</span> Merumuskan Hipotesis</h2>
+<section id="hipotesis-nol-dan-alternatif" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="hipotesis-nol-dan-alternatif"><span class="header-section-number">1.2.1</span> Hipotesis Nol dan Alternatif</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Perbandingan Hipotesis Nol dan Hipotesis Alternatif</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -526,8 +526,8 @@ window.Quarto = {
 </div>
 <p>Aturan penting: hipotesis selalu dinyatakan tentang parameter populasi (μ, p, σ), bukan statistik sampel. Menulis “H0∶ ̄x = 250” adalah keliru, karena ̄x sudah kita ketahui.</p>
 </section>
-<section id="tiga-bentuk-hipotesis" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="tiga-bentuk-hipotesis"><span class="header-section-number">2.2.2</span> Tiga Bentuk Hipotesis</h3>
+<section id="tiga-bentuk-hipotesis" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="tiga-bentuk-hipotesis"><span class="header-section-number">1.2.2</span> Tiga Bentuk Hipotesis</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Bentuk Pengujian Hipotesis</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -619,8 +619,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="menerjemahkan-kalimat-menjadi-hipotesis" class="level3" data-number="2.2.3">
-<h3 data-number="2.2.3" class="anchored" data-anchor-id="menerjemahkan-kalimat-menjadi-hipotesis"><span class="header-section-number">2.2.3</span> Menerjemahkan Kalimat Menjadi Hipotesis</h3>
+<section id="menerjemahkan-kalimat-menjadi-hipotesis" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="menerjemahkan-kalimat-menjadi-hipotesis"><span class="header-section-number">1.2.3</span> Menerjemahkan Kalimat Menjadi Hipotesis</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Kata Kunci dalam Klaim Hipotesis</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -676,14 +676,14 @@ window.Quarto = {
 <p>Tentukan arah sebelum melihat data. Memilih uji satu arah setelah melihat arah selisih pada data adalah kecurangan: p-value menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.</p>
 </section>
 </section>
-<section id="komponen-uji-hipotesis" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="komponen-uji-hipotesis"><span class="header-section-number">2.3</span> Komponen Uji Hipotesis</h2>
-<section id="tingkat-signifikansi-α" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-α"><span class="header-section-number">2.3.1</span> Tingkat Signifikansi (α)</h3>
+<section id="komponen-uji-hipotesis" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="komponen-uji-hipotesis"><span class="header-section-number">1.3</span> Komponen Uji Hipotesis</h2>
+<section id="tingkat-signifikansi-α" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-α"><span class="header-section-number">1.3.1</span> Tingkat Signifikansi (α)</h3>
 <p>α adalah batas peluang kesalahan Tipe I yang bersedia kita tanggung – peluang menolak H0 padahal H0 benar. Nilai yang umum: 0,05; 0,01; atau 0,10. α ditetapkan sebelum data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
 </section>
-<section id="statistik-uji" class="level3" data-number="2.3.2">
-<h3 data-number="2.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">2.3.2</span> Statistik Uji</h3>
+<section id="statistik-uji" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">1.3.2</span> Statistik Uji</h3>
 <p>Statistik uji mengukur seberapa jauh estimasi sampel dari nilai H0, dalam satuan standard error:</p>
 <p>Statistik uji = \(\)</p>
 <p>\[ z = \]</p>
@@ -696,8 +696,8 @@ window.Quarto = {
 </div>
 <p>Rata-rata sampel berada 2.4 standard error di bawah nilai yang diklaim.</p>
 </section>
-<section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="2.3.3">
-<h3 data-number="2.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">2.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
+<section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">1.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
 <p>Nilai kritis adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh α dan arah uji.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
@@ -735,8 +735,8 @@ window.Quarto = {
 </div>
 <p>Daerah merah adalah daerah penolakan, luasnya α = 0,05. Pada uji dua arah, α dibagi dua ke kedua ekor.</p>
 </section>
-<section id="p-value" class="level3" data-number="2.3.4">
-<h3 data-number="2.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">2.3.4</span> P-Value</h3>
+<section id="p-value" class="level3" data-number="1.3.4">
+<h3 data-number="1.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">1.3.4</span> P-Value</h3>
 <p>P-value adalah peluang memperoleh statistik uji seekstrem atau lebih ekstrem daripada yang teramati, dengan asumsi H0 benar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Arah Uji dan P-value</span></span>
@@ -817,8 +817,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="keputusan-dua-pendekatan-yang-setara" class="level3" data-number="2.3.5">
-<h3 data-number="2.3.5" class="anchored" data-anchor-id="keputusan-dua-pendekatan-yang-setara"><span class="header-section-number">2.3.5</span> Keputusan: Dua Pendekatan yang Setara</h3>
+<section id="keputusan-dua-pendekatan-yang-setara" class="level3" data-number="1.3.5">
+<h3 data-number="1.3.5" class="anchored" data-anchor-id="keputusan-dua-pendekatan-yang-setara"><span class="header-section-number">1.3.5</span> Keputusan: Dua Pendekatan yang Setara</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Pendekatan Keputusan Uji Hipotesis</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -942,8 +942,8 @@ window.Quarto = {
 <p>“Gagal menolak H0” tidak sama dengan “H0 benar”. Sama seperti “tidak terbukti bersalah” tidak berarti “terbukti tidak bersalah”. Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.</p>
 </section>
 </section>
-<section id="prosedur-lima-langkah" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="prosedur-lima-langkah"><span class="header-section-number">2.4</span> Prosedur Lima Langkah</h2>
+<section id="prosedur-lima-langkah" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="prosedur-lima-langkah"><span class="header-section-number">1.4</span> Prosedur Lima Langkah</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Langkah-Langkah Pengujian Hipotesis</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1025,8 +1025,8 @@ window.Quarto = {
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="contoh-1-dua-arah-mesin-pengisi-kopi" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="contoh-1-dua-arah-mesin-pengisi-kopi"><span class="header-section-number">2.4.1</span> Contoh 1 (Dua Arah): Mesin Pengisi Kopi</h3>
+<section id="contoh-1-dua-arah-mesin-pengisi-kopi" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="contoh-1-dua-arah-mesin-pengisi-kopi"><span class="header-section-number">1.4.1</span> Contoh 1 (Dua Arah): Mesin Pengisi Kopi</h3>
 <ol type="1">
 <li>H0∶ μ = 250 gram (mesin tepat); H1∶ μ ≠ 250 gram (mesin perlu dikalibrasi).</li>
 <li>α = 0,05.</li>
@@ -1044,8 +1044,8 @@ window.Quarto = {
 <li><p>Kesimpulan: pada taraf signifikansi 5%, terdapat bukti yang cukup bahwa rata-rata pengisian mesin berbeda dari 250 gram (data menunjukkan cenderung kurang). Mesin sebaiknya diperiksa dan dikalibrasi.</p></li>
 </ol>
 </section>
-<section id="contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="contoh-2-satu-arah-kanan-klaim-waktu-pengiriman"><span class="header-section-number">2.4.2</span> Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman</h3>
+<section id="contoh-2-satu-arah-kanan-klaim-waktu-pengiriman" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="contoh-2-satu-arah-kanan-klaim-waktu-pengiriman"><span class="header-section-number">1.4.2</span> Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman</h3>
 <p>Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya paling lama 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan σ = 10 jam. Sampel 50 pengiriman menghasilkan ̄x = 50,1 jam.</p>
 <ol type="1">
 <li>H0∶ μ ≤ 48 (klaim benar); H1∶ μ &gt; 48 (klaim tidak benar – lebih lama).</li>
@@ -1062,8 +1062,8 @@ window.Quarto = {
 <p>Perhatikan: jika asosiasi konsumen memakai uji dua arah, p-value-nya menjadi dua kali lipat (sekitar 0,14). Arah uji harus ditentukan dari pertanyaan penelitian sebelum melihat data.</p>
 </section>
 </section>
-<section id="hubungan-uji-dua-arah-dan-selang-kepercayaan" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">2.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</h2>
+<section id="hubungan-uji-dua-arah-dan-selang-kepercayaan" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="hubungan-uji-dua-arah-dan-selang-kepercayaan"><span class="header-section-number">1.5</span> Hubungan Uji Dua Arah dan Selang Kepercayaan</h2>
 <p>Uji dua arah dengan taraf α setara dengan memeriksa apakah μ0 berada di dalam selang kepercayaan (1 − α) × 100%:</p>
 <p>• μ0 di luar CI 95% ⟺ tolak H0 pada α = 0,05 (dua arah).</p>
 <p>• μ0 di dalam CI 95% ⟺ gagal menolak H0</p>
@@ -1082,10 +1082,10 @@ window.Quarto = {
 </div>
 <p>Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan rentang nilai μ yang masuk akal – di sini rata-rata pengisian kemungkinan antara 245.6 dan 249.6 gram, sehingga kekurangannya kemungkinan antara 0.4 dan 4.4 gram per kemasan.</p>
 </section>
-<section id="kesalahan-tipe-i-tipe-ii-dan-power" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">2.6</span> Kesalahan Tipe I, Tipe II, dan Power</h2>
-<section id="tabel-keputusan" class="level3" data-number="2.6.1">
-<h3 data-number="2.6.1" class="anchored" data-anchor-id="tabel-keputusan"><span class="header-section-number">2.6.1</span> Tabel Keputusan</h3>
+<section id="kesalahan-tipe-i-tipe-ii-dan-power" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">1.6</span> Kesalahan Tipe I, Tipe II, dan Power</h2>
+<section id="tabel-keputusan" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="tabel-keputusan"><span class="header-section-number">1.6.1</span> Tabel Keputusan</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Keputusan Hipotesis</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1221,8 +1221,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" class="level3" data-number="2.6.2">
-<h3 data-number="2.6.2" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu"><span class="header-section-number">2.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar α dari Waktu</h3>
+<section id="simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-i-terjadi-sekitar-α-dari-waktu"><span class="header-section-number">1.6.2</span> Simulasi: Kesalahan Tipe I Terjadi Sekitar α dari Waktu</h3>
 <p>Jika mesin benar-benar tepat (μ = 250) dan kita menguji 10.000 sampel berbeda, berapa kali kita keliru menolak H0?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">101</span>)</span>
@@ -1250,8 +1250,8 @@ window.Quarto = {
 </div>
 <p>Ketika H0 benar, p-value tersebar merata antara 0 dan 1; sekitar 5% di antaranya jatuh di bawah 0,05 murni karena kebetulan. Itulah makna α.</p>
 </section>
-<section id="simulasi-kesalahan-tipe-ii-dan-power" class="level3" data-number="2.6.3">
-<h3 data-number="2.6.3" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">2.6.3</span> Simulasi: Kesalahan Tipe II dan Power</h3>
+<section id="simulasi-kesalahan-tipe-ii-dan-power" class="level3" data-number="1.6.3">
+<h3 data-number="1.6.3" class="anchored" data-anchor-id="simulasi-kesalahan-tipe-ii-dan-power"><span class="header-section-number">1.6.3</span> Simulasi: Kesalahan Tipe II dan Power</h3>
 <p>Sekarang anggap mesin benar-benar mengisi rata-rata 248 gram (H0 salah). Seberapa sering uji kita mendeteksinya ?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>power_sim <span class="ot">&lt;-</span> <span class="cf">function</span>(mu_benar, n, <span class="at">alpha =</span> <span class="fl">0.05</span>, <span class="at">B =</span> <span class="dv">5000</span>) {</span>
@@ -1274,8 +1274,8 @@ window.Quarto = {
 </div>
 <p>Dengan n = 36, uji hanya mendeteksi selisih 2 gram sekitar 52% dari waktu; sekitar 48% dari waktu mesin yang salah setel lolos (kesalahan Tipe II).</p>
 </section>
-<section id="kurva-power-faktor-yang-memengaruhi" class="level3" data-number="2.6.4">
-<h3 data-number="2.6.4" class="anchored" data-anchor-id="kurva-power-faktor-yang-memengaruhi"><span class="header-section-number">2.6.4</span> Kurva Power: Faktor yang Memengaruhi</h3>
+<section id="kurva-power-faktor-yang-memengaruhi" class="level3" data-number="1.6.4">
+<h3 data-number="1.6.4" class="anchored" data-anchor-id="kurva-power-faktor-yang-memengaruhi"><span class="header-section-number">1.6.4</span> Kurva Power: Faktor yang Memengaruhi</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>mu_seq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">245</span>, <span class="dv">255</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(mu_seq, <span class="fu">power_teori</span>(mu_seq, <span class="dv">36</span>), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
@@ -1380,10 +1380,10 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="menafsirkan-hasil-uji-dengan-bijak" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="menafsirkan-hasil-uji-dengan-bijak"><span class="header-section-number">2.7</span> Menafsirkan Hasil Uji dengan Bijak</h2>
-<section id="signifikansi-statistik-vs-signifikansi-praktis" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">2.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</h3>
+<section id="menafsirkan-hasil-uji-dengan-bijak" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="menafsirkan-hasil-uji-dengan-bijak"><span class="header-section-number">1.7</span> Menafsirkan Hasil Uji dengan Bijak</h2>
+<section id="signifikansi-statistik-vs-signifikansi-praktis" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="signifikansi-statistik-vs-signifikansi-praktis"><span class="header-section-number">1.7.1</span> Signifikansi Statistik vs Signifikansi Praktis</h3>
 <p>Dengan sampel sangat besar, selisih yang sangat kecil pun menjadi “signifikan secara statistik”.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">rbind</span>(</span>
@@ -1423,8 +1423,8 @@ window.Quarto = {
 </div>
 <p>Selisih 0,2 gram per kemasan (0,08%) kemungkinan tidak penting secara praktis, meskipun signifikan secara statistik pada n = 100.000. Karena itu, selalu laporkan besar efek (selisih dan selang kepercayaannya), bukan hanya p-value.</p>
 </section>
-<section id="miskonsepsi-tentang-p-value" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="miskonsepsi-tentang-p-value"><span class="header-section-number">2.7.2</span> Miskonsepsi tentang P-Value</h3>
+<section id="miskonsepsi-tentang-p-value" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="miskonsepsi-tentang-p-value"><span class="header-section-number">1.7.2</span> Miskonsepsi tentang P-Value</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Pemahaman P-value</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1519,8 +1519,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="bahaya-uji-berganda-p-hacking" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="bahaya-uji-berganda-p-hacking"><span class="header-section-number">2.7.3</span> Bahaya Uji Berganda (P-Hacking)</h3>
+<section id="bahaya-uji-berganda-p-hacking" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="bahaya-uji-berganda-p-hacking"><span class="header-section-number">1.7.3</span> Bahaya Uji Berganda (P-Hacking)</h3>
 <p>Jika kita menguji banyak hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>)</span>
@@ -1558,8 +1558,8 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">2.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</h2>
+<section id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">1.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</h2>
 <p>Konteks: Sebuah perusahaan membuang air olahan ke sungai dengan baku mutu TSS (misalnya) 50 mg/L untuk rata-rata bulanan. Regulator mengambil 30 sampel acak dalam sebulan. Dari pemantauan panjang, simpangan baku pengukuran diketahui σ = 12 mg/L.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -1570,8 +1570,8 @@ window.Quarto = {
  30.00  53.13  13.15  52.50 </code></pre>
 </div>
 </div>
-<section id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="level3" data-number="2.8.1">
-<h3 data-number="2.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">2.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</h3>
+<section id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">1.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</h3>
 <p>Ada dua cara merumuskan hipotesis, dan pilihannya bukan sekadar teknis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Rumusan Hipotesis H0 dan H1</span></span>
@@ -1640,8 +1640,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="langkah-24-menjalankan-kedua-rumusan" class="level3" data-number="2.8.2">
-<h3 data-number="2.8.2" class="anchored" data-anchor-id="langkah-24-menjalankan-kedua-rumusan"><span class="header-section-number">2.8.2</span> Langkah 2–4: Menjalankan Kedua Rumusan</h3>
+<section id="langkah-24-menjalankan-kedua-rumusan" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="langkah-24-menjalankan-kedua-rumusan"><span class="header-section-number">1.8.2</span> Langkah 2–4: Menjalankan Kedua Rumusan</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">rbind</span>(</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="st">"A: H1 mu &gt; 50 (melanggar)"</span> <span class="ot">=</span> <span class="fu">uji_z</span>(<span class="fu">mean</span>(tss), <span class="dv">50</span>, <span class="at">sigma =</span> <span class="dv">12</span>, <span class="at">n =</span> <span class="dv">30</span>, <span class="at">arah =</span> <span class="st">"kanan"</span>),</span>
@@ -1760,8 +1760,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="langkah-5-konsekuensi-kesalahan" class="level3" data-number="2.8.3">
-<h3 data-number="2.8.3" class="anchored" data-anchor-id="langkah-5-konsekuensi-kesalahan"><span class="header-section-number">2.8.3</span> Langkah 5: Konsekuensi Kesalahan</h3>
+<section id="langkah-5-konsekuensi-kesalahan" class="level3" data-number="1.8.3">
+<h3 data-number="1.8.3" class="anchored" data-anchor-id="langkah-5-konsekuensi-kesalahan"><span class="header-section-number">1.8.3</span> Langkah 5: Konsekuensi Kesalahan</h3>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Kesalahan Tipe I dan Tipe II</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1831,8 +1831,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="2.8.4">
-<h3 data-number="2.8.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">2.8.4</span> Pertanyaan Diskusi dan Jawaban</h3>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="1.8.4">
+<h3 data-number="1.8.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">1.8.4</span> Pertanyaan Diskusi dan Jawaban</h3>
 <ol type="1">
 <li>Apa kesimpulan rumusan A?</li>
 </ol>
@@ -1850,8 +1850,8 @@ window.Quarto = {
 </ol>
 </section>
 </section>
-<section id="latihan-mandiri" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">2.9</span> Latihan Mandiri</h2>
+<section id="latihan-mandiri" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">1.9</span> Latihan Mandiri</h2>
 <p>10.1 Latihan Utama: Umur Baterai Ponsel Konteks: Produsen mengklaim baterai ponselnya bertahan rata-rata 20 jam pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, σ = 2,5 jam.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
@@ -1916,8 +1916,8 @@ window.Quarto = {
 </div>
 <p>Jawaban: dengan 40 unit, selisih 1 jam terdeteksi sekitar 81% dari waktu. Untuk power 90% dibutuhkan sekitar 54 unit.</p>
 </section>
-<section id="latihan-tambahan-self-check" class="level3" data-number="2.9.1">
-<h3 data-number="2.9.1" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">2.9.1</span> Latihan Tambahan (Self-Check)</h3>
+<section id="latihan-tambahan-self-check" class="level3" data-number="1.9.1">
+<h3 data-number="1.9.1" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">1.9.1</span> Latihan Tambahan (Self-Check)</h3>
 <p>Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada komentar kode.</p>
 <p>Soal A. Tuliskan H0 dan H1: (1) Apakah rata-rata waktu respons server berubah dari 200 ms setelah pembaruan? (2) Apakah pelatihan menaikkan rata-rata skor tes di atas 70? (3) Apakah rata-rata kadar gula minuman kurang dari 10 g seperti label?</p>
 <div class="cell">
@@ -1962,8 +1962,8 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="kesalahan-umum-dalam-uji-hipotesis" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">2.10</span> Kesalahan Umum dalam Uji Hipotesis</h2>
+<section id="kesalahan-umum-dalam-uji-hipotesis" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">1.10</span> Kesalahan Umum dalam Uji Hipotesis</h2>
 <ol type="1">
 <li><p>Menulis hipotesis tentang statistik sampel (H0∶ ̄x = 250) – hipotesis selalu tentang parameter.</p></li>
 <li><p>Menaruh kesamaan di H1 – tanda =, ≤, ≥ selalu berada di H0.</p></li>
@@ -1978,8 +1978,8 @@ window.Quarto = {
 <li><p>Mengabaikan konsekuensi dunia nyata saat merumuskan H0 – rumusan menentukan siapa yang diuntungkan oleh keraguan.</p></li>
 </ol>
 </section>
-<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">2.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">1.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Fungsi dan Kegunaan dalam Pengujian Hipotesis</span></span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2087,8 +2087,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="glosarium-istilah" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">2.12</span> Glosarium Istilah</h2>
+<section id="glosarium-istilah" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">1.12</span> Glosarium Istilah</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabel Istilah dan Definisi Singkat</span></span>
 <span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -2244,8 +2244,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="rangkuman-dan-kesimpulan" class="level2" data-number="2.13">
-<h2 data-number="2.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">2.13</span> Rangkuman dan Kesimpulan</h2>
+<section id="rangkuman-dan-kesimpulan" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">1.13</span> Rangkuman dan Kesimpulan</h2>
 <ol type="1">
 <li><p>Logika uji hipotesis sama dengan pengadilan: asumsikan H0 benar, lalu nilai seberapa mengejutkan data; tolak H0 hanya jika bukti kuat.</p></li>
 <li><p>Hipotesis dinyatakan tentang parameter; H0 selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian sebelum melihat data.</p></li>
@@ -2256,8 +2256,8 @@ window.Quarto = {
 </ol>
 <p>Jembatan ke sesi berikutnya: hari ini kita memakai uji z dengan σ diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai – σ tidak diketahui – dengan uji t satu sampel, dua sampel independen, dan berpasangan, beserta uji z dua sampel.</p>
 </section>
-<section id="referensi-pendukung" class="level2" data-number="2.14">
-<h2 data-number="2.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">2.14</span> Referensi Pendukung</h2>
+<section id="referensi-pendukung" class="level2" data-number="1.14">
+<h2 data-number="1.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">1.14</span> Referensi Pendukung</h2>
 <p>Materi ini merangkum konsep dasar uji hipotesis (fundamentals of hypothesis testing) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
 <p>• Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 10: Konsep dan Uji Hipotesis.</p>
 <p>• Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133.</p>
@@ -2796,13 +2796,13 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
   </script>
 <nav class="page-navigation" aria-label="Halaman">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/bab-2.html" class="pagination-link" aria-label="Practicum 9: Sampling Distribution dan Estimasi">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Practicum 9: Sampling Distribution dan Estimasi</span></span>
+      <a href="../index.html" class="pagination-link" aria-label="Kata Pengantar">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Kata Pengantar</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/bab-3.html" class="pagination-link" aria-label="Bab3">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/bab-2.html" class="pagination-link" aria-label="Practicum 9: Sampling Distribution dan Estimasi">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Practicum 9: Sampling Distribution dan Estimasi</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

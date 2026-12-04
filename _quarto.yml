@@ -26,11 +26,11 @@ book:
         text: Pratinjau EPUB
         aria-label: Pratinjau EPUB
   chapters:
-  - index.qmd
-  - chapters/bab-2.qmd   # Practicum 9
-  - chapters/bab-1.qmd   # Practicum 10
-  - chapters/bab-3.qmd
-  - references/referensi.qmd
+    - index.qmd
+    - chapters/bab-1.qmd
+    - chapters/bab-2.qmd
+    - chapters/bab-3.qmd
+    - references/referensi.qmd
 
 bibliography:
   - references/book.bib
