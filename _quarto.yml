@@ -8,12 +8,12 @@ project:
     - assets/epub-reader.js
 
 book:
-  title: "Quarto Template"
-  author: "Bakti Siregar, M.Sc."
+  title: "Buku Statistika"
+  author: "Muhammad Fathir Firdaus"
   date: today
   description: "Deskripsi singkat tentang buku"
   cover-image: images/Cover.png
-  repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+  repo-url: https://github.com/gotoubonnohanayome-wq/Buku-Statistika.git
   repo-actions: [edit, issue]
   sidebar:
     tools:
