@@ -199,3 +199,127 @@ body {
 *::-moz-selection {
   background: none;
 }
+
+/* ===== PALET WARNA BIRU ===== */
+:root {
+  --biru-tua-1: #12263f;
+  --biru-tua-2: #1f3a5f;
+  --biru-tua-3: #315479;   /* warna asli Anda */
+  --biru-muda-1: #eaf4fc;
+  --biru-muda-2: #d6eafa;
+  --biru-muda-3: #bcdcf5;
+  --teks-gelap: #1b2a3a;
+}
+
+/* ===== BACKGROUND HALAMAN & KONTEN (BIRU MUDA) ===== */
+body,
+.book .book-body,
+.book .book-body .body-inner,
+.book .book-body .page-wrapper,
+#quarto-content,
+.page-columns .content {
+  background: linear-gradient(180deg, var(--biru-muda-1) 0%, var(--biru-muda-2) 100%) !important;
+  color: var(--teks-gelap);
+}
+
+/* Heading agar kontras dengan latar muda */
+h1, h2, h3, h4, h5, h6,
+.title {
+  color: var(--biru-tua-2);
+}
+
+/* Link */
+a {
+  color: var(--biru-tua-3);
+}
+a:hover {
+  color: var(--biru-tua-1);
+}
+
+/* ===== SIDEBAR / TOC (BIRU TUA) ===== */
+.book .book-summary,
+#quarto-sidebar,
+.sidebar.sidebar-navigation {
+  background: linear-gradient(180deg, var(--biru-tua-3) 0%, var(--biru-tua-1) 100%) !important;
+  color: #fff;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#quarto-sidebar .sidebar-item a,
+#quarto-sidebar .sidebar-link,
+#quarto-sidebar .sidebar-title {
+  color: #fff !important;
+}
+
+#quarto-sidebar .sidebar-item a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+}
+
+/* ===== HEADER ===== */
+.book .book-header.fixed,
+#quarto-header,
+.navbar {
+  background: linear-gradient(90deg, var(--biru-tua-2), var(--biru-tua-3)) !important;
+  color: #fff;
+}
+
+.book .book-header.fixed h1,
+.book .book-header.fixed a,
+.navbar a,
+.navbar .navbar-brand {
+  color: #fff !important;
+}
+
+/* ===== TABEL ===== */
+table {
+  background-color: var(--biru-tua-2) !important;
+  border: 1px solid var(--biru-muda-3);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(18, 38, 63, 0.2);
+}
+
+th {
+  background-color: var(--biru-tua-1) !important;
+  color: #fff !important;
+}
+
+tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+caption {
+  color: var(--biru-tua-2);
+}
+
+/* ===== BLOK KODE ===== */
+pre {
+  background: #f4f9fe;
+  border: 1px solid var(--biru-muda-3);
+  border-left: 4px solid var(--biru-tua-3);
+  border-radius: 8px;
+}
+
+p code {
+  background: var(--biru-muda-3);
+  color: var(--biru-tua-1);
+  border-radius: 4px;
+}
+
+/* Tombol copy/download */
+.copy, .download {
+  background-color: var(--biru-tua-3);
+  color: #fff;
+}
+.copy:hover, .download:hover {
+  background-color: var(--biru-tua-1);
+}
+
+/* ===== BLOCKQUOTE ===== */
+blockquote {
+  background: var(--biru-muda-3);
+  border-left: 5px solid var(--biru-tua-3);
+  color: var(--biru-tua-1);
+  border-radius: 6px;
+}
