@@ -1,3 +1,8 @@
+---
+title: "Practicum 11: Uji z dan Uji t"
+from: markdown+tex_math_single_backslash
+---
+
 # Practicum 11: Uji z dan Uji t
 
 ## Memilih Uji yang Tepat
