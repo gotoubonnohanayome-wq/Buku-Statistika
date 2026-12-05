@@ -40,7 +40,7 @@ link-citations: true
 
 format:
   html:
-    from: markdown+tex_math_single_backslash
+    html-math-method: mathjax
     theme: cosmo
     css: assets/style.css
     toc: true
