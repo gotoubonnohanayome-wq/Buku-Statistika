@@ -79,7 +79,9 @@ besar sehingga s ≈ σ dan distribusi t praktis sama dengan normal.
 
 ### Uji z Satu Sampel (Ringkasan)
 
-\\[ z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} \\]
+$$
+z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+$$
 
 ```{r}
 uji_z1 <- function(x, mu0, sigma, arah = c("dua", "kanan", "kiri")) {
@@ -130,7 +132,11 @@ value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai
 
 ## Distribusi t dan Asumsinya
 
-Ketika σ diganti dengan s, statistik ̄x − μ \\[ t = \frac{\bar{x} - \mu}{s / \sqrt{n}} \\]  tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
+Ketika σ diganti dengan s, statistik ̄
+$$
+t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
+$$
+tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
 
 ```{r}
 df_list <- c(2, 5, 10, 30, 100)
@@ -232,9 +238,9 @@ Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandak
 
 ## Uji t Satu Sampel
 
-\\[ t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \\]
-
-\\[ df = n - 1 \\]
+$$
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1
+$$
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama
 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata
@@ -333,7 +339,10 @@ knitr::kable(
 )
 ```
 
-Statistik uji keduanya: \\[ t = \frac{(\bar{x}\_1 - \bar{x}\_2) - 0}{SE} \\]
+Statistik uji keduanya: 
+$$
+t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
+$$
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis
@@ -412,7 +421,9 @@ t.test(desain_A, desain_B, var.equal = TRUE)$p.value # pooled, sebagai pembandin
 P-value tidak menunjukkan seberapa besar perbedaannya. Cohen’s d menyatakan selisih mean
 dalam satuan simpangan baku gabungan:
 
-\\[ d = \frac{\bar{x}\_1 - \bar{x}\_2}{s_p} \\]
+$$
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+$$
 
 ```{r}
 data_cohen <- data.frame(
@@ -481,9 +492,9 @@ satu nilai di kelompok lain:
 Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i, sehingga uji berpasangan pada
 dasarnya adalah uji t satu sampel terhadap selisih dengan μd = 0:
 
-\\[ t = \frac{\bar{d} - 0}{s_d / \sqrt{n}} \\]
-
-\\[ df = n - 1 \quad \text{(banyaknya pasangan)} \\]
+$$
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ \text{(banyaknya pasangan)}
+$$
 
 ### Contoh: Skor Sebelum dan Sesudah Pelatihan
 

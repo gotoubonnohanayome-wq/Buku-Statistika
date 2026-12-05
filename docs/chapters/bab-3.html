@@ -392,7 +392,9 @@ window.Quarto = {
 <h2 data-number="3.2" class="anchored" data-anchor-id="uji-z"><span class="header-section-number">3.2</span> Uji z</h2>
 <section id="uji-z-satu-sampel-ringkasan" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="uji-z-satu-sampel-ringkasan"><span class="header-section-number">3.2.1</span> Uji z Satu Sampel (Ringkasan)</h3>
-<p>\[ z = \]</p>
+<p><span class="math display">\[
+z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>uji_z1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, sigma, <span class="at">arah =</span> <span class="fu">c</span>(<span class="st">"dua"</span>, <span class="st">"kanan"</span>, <span class="st">"kiri"</span>)) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>arah <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(arah)</span>
@@ -446,7 +448,9 @@ z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="distribusi-t-dan-asumsinya"><span class="header-section-number">3.3</span> Distribusi t dan Asumsinya</h2>
-<p>Ketika σ diganti dengan s, statistik ̄x − μ \[ t = \] tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.</p>
+<p>Ketika σ diganti dengan s, statistik ̄ <span class="math display">\[
+t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
+\]</span> tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">df =</span> df_list,</span>
@@ -579,8 +583,9 @@ z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="uji-t-satu-sampel"><span class="header-section-number">3.4</span> Uji t Satu Sampel</h2>
-<p>\[ t = \]</p>
-<p>\[ df = n - 1 \]</p>
+<p><span class="math display">\[
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1
+\]</span></p>
 <p>Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata lebih dari 24 jam)?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tiket <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">22.5</span>, <span class="fl">27.1</span>, <span class="fl">25.8</span>, <span class="fl">19.4</span>, <span class="fl">30.2</span>, <span class="fl">26.7</span>, <span class="fl">24.9</span>, <span class="fl">21.3</span>, <span class="fl">28.4</span>,</span>
@@ -735,7 +740,9 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
-<p>Statistik uji keduanya: \[ t = \]</p>
+<p>Statistik uji keduanya: <span class="math display">\[
+t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
+\]</span></p>
 <p>Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis lama “pooled boleh jika SD terbesar/terkecil &lt; 2” masih sering diajarkan, tetapi Welch aman di kedua situasi.</p>
 </section>
 <section id="contoh-uji-ab-waktu-checkout" class="level3" data-number="3.5.2">
@@ -859,7 +866,9 @@ mean of x mean of y
 <section id="besar-efek-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="besar-efek-cohens-d">Besar Efek: Cohen’s d</h4>
 <p>P-value tidak menunjukkan seberapa besar perbedaannya. Cohen’s d menyatakan selisih mean dalam satuan simpangan baku gabungan:</p>
-<p>\[ d = \]</p>
+<p><span class="math display">\[
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>data_cohen <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">|d|</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
@@ -945,8 +954,9 @@ mean of x mean of y
 <p>• Dua perlakuan pada subjek yang sama (misalnya dua merek ban dipasang pada mobil yang sama).</p>
 <p>• Pasangan yang dicocokkan (kembar, pasangan suami–istri, dua titik pantau pada hari yang sama).</p>
 <p>Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i, sehingga uji berpasangan pada dasarnya adalah uji t satu sampel terhadap selisih dengan μd = 0:</p>
-<p>\[ t = \]</p>
-<p>\[ df = n - 1 \]</p>
+<p><span class="math display">\[
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ \text{(banyaknya pasangan)}
+\]</span></p>
 <section id="contoh-skor-sebelum-dan-sesudah-pelatihan" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="contoh-skor-sebelum-dan-sesudah-pelatihan"><span class="header-section-number">3.6.1</span> Contoh: Skor Sebelum dan Sesudah Pelatihan</h3>
 <p>Dua belas karyawan mengikuti tes analisis data sebelum dan sesudah pelatihan tiga hari.</p>
