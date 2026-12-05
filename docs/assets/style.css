@@ -293,33 +293,33 @@ caption {
   color: var(--biru-tua-2);
 }
 
-/* ===== BLOK KODE ===== */
-pre {
-  background: #f4f9fe;
+/* ===== BLOK KODE R (BACKGROUND PUTIH) ===== */
+pre,
+pre.r,
+pre.sourceCode,
+pre.sourceCode.r,
+div.sourceCode,
+div.sourceCode pre,
+div.cell-code,
+div.cell-code pre {
+  background: #ffffff !important;
   border: 1px solid var(--biru-muda-3);
   border-left: 4px solid var(--biru-tua-3);
   border-radius: 8px;
 }
 
+pre code,
+pre code.sourceCode,
+pre.sourceCode code {
+  background: transparent !important;
+  color: #1b2a3a;
+}
+
+/* Kode inline (di dalam paragraf) */
 p code {
   background: var(--biru-muda-3);
   color: var(--biru-tua-1);
   border-radius: 4px;
 }
 
-/* Tombol copy/download */
-.copy, .download {
-  background-color: var(--biru-tua-3);
-  color: #fff;
-}
-.copy:hover, .download:hover {
-  background-color: var(--biru-tua-1);
-}
-
-/* ===== BLOCKQUOTE ===== */
-blockquote {
-  background: var(--biru-muda-3);
-  border-left: 5px solid var(--biru-tua-3);
-  color: var(--biru-tua-1);
-  border-radius: 6px;
-}
+/*
