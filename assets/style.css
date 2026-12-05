@@ -323,3 +323,104 @@ p code {
 }
 
 /*
+
+/* ===== GARIS PEMBATAS BAB & JUDUL ===== */
+
+/* Judul bab (H1): garis ganda tebal + tipis di bawahnya */
+h1,
+.book .book-body .page-inner section.normal h1,
+#quarto-document-content h1.title,
+main h1 {
+  position: relative;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 4px solid var(--biru-tua-3);
+}
+
+h1::after,
+main h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 1px;
+  background: var(--biru-muda-3);
+}
+
+/* Subbab (H2): garis dengan aksen tebal di bagian kiri */
+h2 {
+  position: relative;
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--biru-muda-3);
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 80px;
+  height: 3px;
+  background: var(--biru-tua-3);
+  border-radius: 3px;
+}
+
+/* Sub-subbab (H3): garis putus-putus tipis */
+h3 {
+  padding-bottom: 0.3rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px dashed var(--biru-muda-3);
+}
+
+/* H4: garis kiri sebagai penanda */
+h4 {
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--biru-tua-3);
+}
+
+/* Nomor bab/bagian (Bookdown & Quarto) */
+.header-section-number,
+h1 .header-section-number,
+h2 .header-section-number {
+  color: var(--biru-tua-3);
+  margin-right: 0.4rem;
+}
+
+/* Garis pemisah horizontal (--- di markdown) */
+hr {
+  border: none;
+  height: 3px;
+  margin: 2.5rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--biru-tua-3),
+    var(--biru-muda-3),
+    var(--biru-tua-3),
+    transparent
+  );
+  border-radius: 3px;
+  opacity: 0.8;
+}
+
+/* Pembatas antar bagian/bab di halaman */
+section + section,
+div.section + div.section {
+  margin-top: 2rem;
+}
+
+/* Pembatas navigasi bawah (sebelum/sesudah bab) */
+.nav-page,
+.book .navigation {
+  border-top: 2px solid var(--biru-muda-3);
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+/* Footer halaman */
+footer,
+.nav-footer {
+  border-top: 3px solid var(--biru-tua-3);
+}
