@@ -115,6 +115,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="author" content="Bakti Siregar, M.Sc.">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -502,7 +531,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>Hasil simulasi menunjukkan bahwa nilai yang diperoleh hampir sama dengan hasil teori. <strong>Koreksi populasi terhingga</strong> digunakan ketika ukuran sampel cukup besar dibandingkan jumlah populasi. Jika sampel mencakup lebih dari sekitar 5% populasi, maka standar error (SE) perlu dikalikan dengan faktor koreksi (). Namun, pada contoh ini, nilai (n/N = 0,2%), sehingga koreksi populasi terhingga dapat diabaikan.</p>
+<p>Hasil simulasi menunjukkan bahwa nilai yang diperoleh hampir sama dengan hasil teori. <strong>Koreksi populasi terhingga</strong> digunakan ketika ukuran sampel cukup besar dibandingkan jumlah populasi. Jika sampel mencakup lebih dari sekitar 5% populasi, maka standar error (SE) perlu dikalikan dengan faktor koreksi <span class="math inline">\(\sqrt{\frac{N-n}{N-1}}\)</span>. Namun, pada contoh ini, nilai <span class="math inline">\(n/N = 0,2\%\)</span>, sehingga koreksi populasi terhingga dapat diabaikan.</p>
 <section id="pengaruh-ukuran-sampel" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="pengaruh-ukuran-sampel"><span class="header-section-number">2.2.1</span> Pengaruh Ukuran Sampel</h3>
 <div class="cell">
@@ -535,7 +564,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="2.3" class="anchored" data-anchor-id="central-limit-theorem-clt"><span class="header-section-number">2.3</span> Central Limit Theorem (CLT)</h2>
 <p>Central Limit Theorem. Jika sampel acak berukuran n diambil dari populasi sem- barang bentuk dengan mean μ dan simpangan baku σ (terhingga), maka untuk n</p>
 <p>yang cukup besar, distribusi sampling ̄x mendekati normal:</p>
-<p>[ {x} N(,) ]</p>
+<p><span class="math display">\[
+\bar{x} \approx N\left(\mu,\frac{\sigma}{\sqrt{n}}\right)
+\]</span></p>
 <p>CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial – bukan karena data selalu normal, tetapi karena rata-rata dari data cenderung normal.</p>
 <section id="demonstrasi-pada-tiga-bentuk-populasi" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">2.3.1</span> Demonstrasi pada Tiga Bentuk Populasi</h3>
@@ -658,8 +689,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="menghitung-peluang-dengan-clt" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="menghitung-peluang-dengan-clt"><span class="header-section-number">2.3.3</span> Menghitung Peluang dengan CLT</h3>
 <p>Contoh: Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?</p>
-<p>[ z= ]</p>
-<p>[ P({x}&gt;5,5)=P(Z&gt;z) ]</p>
+<p><span class="math display">\[
+z=\frac{\bar{x}-\mu}{\sigma/\sqrt{n}}
+\]</span></p>
+<p><span class="math display">\[
+P(\bar{x}&gt;5,5)=P(Z&gt;z)
+\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>se40 <span class="ot">&lt;-</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">40</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>z_55 <span class="ot">&lt;-</span> (<span class="fl">5.5</span> <span class="sc">-</span> mu) <span class="sc">/</span> se40</span>
@@ -837,7 +872,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<p>Karena () biasanya tidak diketahui, SE ditaksir dengan:[](untuk mean) atau[](untuk proporsi).</p>
+<p>Karena <span class="math inline">\(\sigma\)</span> biasanya tidak diketahui, SE ditaksir dengan:<span class="math display">\[\frac{s}{\sqrt{n}}\]</span>(untuk mean) atau<span class="math display">\[\frac{\sqrt{\hat{p}(1-\hat{p})}}{\sqrt{n}}\]</span>(untuk proporsi).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>n_besar <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">40</span>, <span class="dv">160</span>, <span class="dv">640</span>)</span>
@@ -986,10 +1021,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="confidence-interval-selang-kepercayaan" class="level3" data-number="2.6.2">
 <h3 data-number="2.6.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">2.6.2</span> Confidence Interval (Selang Kepercayaan)</h3>
 <p>Selang kepercayaan memberikan rentang nilai yang masuk akal bagi parameter:</p>
-<p>[ ]</p>
+<p><span class="math display">\[
+\text{Point Estimate} \pm
+\frac{\text{nilai kritis} \times SE}{\text{margin of error}}
+\]</span></p>
 <section id="ci-untuk-mean-σ-diketahui-z" class="level4">
 <h4 class="anchored" data-anchor-id="ci-untuk-mean-σ-diketahui-z">CI untuk Mean, σ Diketahui (z)</h4>
-<p>[ {x} z_{/2} ]</p>
+<p><span class="math display">\[
+\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}
+\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
