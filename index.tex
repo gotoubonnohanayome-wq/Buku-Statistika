@@ -230,7 +230,7 @@
 
 \title{Buku Statistika}
 \author{Muhammad Fathir Firdaus}
-\date{2026-12-05}
+\date{2026-12-12}
 \begin{document}
 \frontmatter
 \maketitle
@@ -4655,12 +4655,47 @@ praktis sama dengan normal.
 
 \section{Uji z}\label{uji-z}
 
+Uji Z (Z-Test) adalah metode pengujian hipotesis dalam statistika yang
+digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan
+antara nilai rata-rata sampel dengan nilai rata-rata populasi, atau
+untuk membandingkan dua rata-rata populasi.
+
+Uji Z menggunakan distribusi normal standar (distribusi Z) untuk
+menentukan apakah suatu hipotesis dapat diterima atau ditolak
+berdasarkan nilai Z dan nilai signifikansi (α).
+
 \subsection{Uji z Satu Sampel
 (Ringkasan)}\label{uji-z-satu-sampel-ringkasan}
 
-\[
-z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
-\]
+Uji Z satu sampel adalah metode pengujian hipotesis dalam statistika
+yang digunakan untuk mengetahui apakah rata-rata suatu sampel berbeda
+secara signifikan dengan rata-rata populasi yang telah diketahui atau
+ditetapkan.
+
+Uji ini dilakukan dengan membandingkan rata-rata sampel dengan rata-rata
+populasi menggunakan distribusi normal standar (Z).
+
+\textbackslash{[} z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+\textbackslash{]}
+
+\subsection{Keterangan Simbol dalam Rumus Uji Z satu
+sampel}\label{keterangan-simbol-dalam-rumus-uji-z-satu-sampel}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cl@{}}
+\toprule\noalign{}
+Simbol & Keterangan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(Z) & Nilai Z hitung. \\
+(\bar\{x\}) & Rata-rata sampel. \\
+(\mu) & Rata-rata populasi. \\
+(\sigma) & Standar deviasi populasi. \\
+(n) & Jumlah sampel. \\
+\end{longtable}
+}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4683,13 +4718,54 @@ z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
 
 \subsection{Uji z Dua Sampel}\label{uji-z-dua-sampel}
 
+Uji Z dua sampel adalah metode pengujian hipotesis dalam statistika yang
+digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan
+antara rata-rata dari dua kelompok sampel yang saling independen (tidak
+berpasangan).
+
+Uji ini menggunakan distribusi normal standar (Z) untuk membandingkan
+rata-rata dua kelompok dan menentukan apakah perbedaan yang ditemukan
+signifikan secara statistik.
+
 Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui
 (atau kedua sampel besar, sehingga s1, s2 dapat dipakai sebagai
 pengganti):
 
-\[
-z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
-\]
+\textbackslash{[} z =
+\frac{(\bar{x}\_1 - \bar{x}\_2) - (\mu_1 - \mu_2)\_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
+\textbackslash{]}
+
+\subsection{Keterangan Simbol dalam Rumus Uji Z Dua
+Sampel}\label{keterangan-simbol-dalam-rumus-uji-z-dua-sampel}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3750}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Simbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Keterangan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(Z) & Nilai Z hitung. \\
+(\bar\{x\}\_1) & Rata-rata sampel pertama. \\
+(\bar\{x\}\_2) & Rata-rata sampel kedua. \\
+(\mu\_1) & Rata-rata populasi pertama. \\
+(\mu\_2) & Rata-rata populasi kedua. \\
+((\mu\_1-\mu\_2)\_0) & Selisih rata-rata populasi yang dihipotesiskan
+dalam hipotesis nol (H₀). \\
+(\sigma\_1) & Standar deviasi populasi pertama. \\
+(\sigma\_2) & Standar deviasi populasi kedua. \\
+(n\_1) & Jumlah sampel pertama. \\
+(n\_2) & Jumlah sampel kedua. \\
+(\sqrt{\phantom{x}}) & Akar kuadrat. \\
+\end{longtable}
+}
 
 Biasanya (μ1 − μ2)0 = 0 (``tidak ada perbedaan'').
 
@@ -4739,11 +4815,45 @@ mendekati normal karena kedua sampel besar.
 
 \section{Distribusi t dan Asumsinya}\label{distribusi-t-dan-asumsinya}
 
-Ketika σ diganti dengan s, statistik ̄ \[
-t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
-\] tidak lagi berdistribusi normal baku, melainkan distribusi t dengan
-derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi
-ketidak pastian tambahan dari menaksir σ.
+Distribusi t adalah distribusi probabilitas dalam statistika yang
+digunakan untuk melakukan pengujian hipotesis dan memperkirakan
+rata-rata populasi, terutama ketika standar deviasi populasi tidak
+diketahui dan menggunakan standar deviasi sampel sebagai penggantinya.
+
+Distribusi t memiliki bentuk yang mirip dengan distribusi normal, yaitu
+berbentuk lonceng dan simetris. Namun, distribusi t memiliki ekor yang
+lebih tebal dibandingkan distribusi normal karena memperhitungkan
+ketidakpastian akibat penggunaan sampel.
+
+Distribusi t sering digunakan dalam uji t, terutama ketika ukuran sampel
+relatif kecil.
+
+Ketika σ diganti dengan s, statistik ̄x − μ \textbackslash{[} t =
+\frac{\bar{x} - \mu}{s / \sqrt{n}} \textbackslash{]} tidak lagi
+berdistribusi normal baku, melainkan distribusi t dengan derajat bebas
+df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian
+tambahan dari menaksir σ.
+
+\subsection{Keterangan Simbol dalam Rumus Uji t Satu
+Sampel}\label{keterangan-simbol-dalam-rumus-uji-t-satu-sampel}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cl@{}}
+\toprule\noalign{}
+Simbol & Keterangan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(t) & Nilai t hitung. \\
+(\bar\{x\}) & Rata-rata sampel. \\
+(\mu\_0) & Rata-rata populasi yang dihipotesiskan. \\
+(s) & Standar deviasi (simpangan baku) sampel. \\
+(n) & Jumlah sampel. \\
+(\sqrt{n}) & Akar kuadrat dari jumlah sampel. \\
+(s/\sqrt{n}) & Standar error rata-rata sampel. \\
+\end{longtable}
+}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4873,9 +4983,10 @@ menandakan outlier.
 
 \section{Uji t Satu Sampel}\label{uji-t-satu-sampel}
 
-\[
-t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1
-\]
+\textbackslash{[} t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+\textbackslash{]}
+
+\textbackslash{[} df = n - 1 \textbackslash{]}
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian
 tiket paling lama 24 jam. Manajer mengambil sampel acak 18 tiket bulan
@@ -5055,9 +5166,8 @@ Fungsi R & t.test(x, y, var.equal = TRUE) & t.test(x, y) (bawaan R) \\
 \end{longtable}
 }
 
-Statistik uji keduanya: \[
-t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
-\]
+Statistik uji keduanya: \textbackslash{[} t =
+\frac{(\bar{x}\_1 - \bar{x}\_2) - 0}{SE} \textbackslash{]}
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda
@@ -5193,9 +5303,8 @@ mean of x mean of y
 P-value tidak menunjukkan seberapa besar perbedaannya. Cohen's d
 menyatakan selisih mean dalam satuan simpangan baku gabungan:
 
-\[
-d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
-\]
+\textbackslash{[} d = \frac{\bar{x}\_1 - \bar{x}\_2}{s_p}
+\textbackslash{]}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5297,9 +5406,11 @@ Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i,
 sehingga uji berpasangan pada dasarnya adalah uji t satu sampel terhadap
 selisih dengan μd = 0:
 
-\[
-t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ \text{(banyaknya pasangan)}
-\]
+\textbackslash{[} t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}
+\textbackslash{]}
+
+\textbackslash{[} df = n - 1 \quad \text{(banyaknya pasangan)}
+\textbackslash{]}
 
 \subsection{Contoh: Skor Sebelum dan Sesudah
 Pelatihan}\label{contoh-skor-sebelum-dan-sesudah-pelatihan}

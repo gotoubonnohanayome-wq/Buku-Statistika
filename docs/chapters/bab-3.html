@@ -115,35 +115,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="author" content="Bakti Siregar, M.Sc.">
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -235,12 +206,15 @@ window.Quarto = {
   <li><a href="#uji-z" id="toc-uji-z" class="nav-link" data-scroll-target="#uji-z"><span class="header-section-number">3.2</span> Uji z</a>
   <ul class="collapse">
   <li><a href="#uji-z-satu-sampel-ringkasan" id="toc-uji-z-satu-sampel-ringkasan" class="nav-link" data-scroll-target="#uji-z-satu-sampel-ringkasan"><span class="header-section-number">3.2.1</span> Uji z Satu Sampel (Ringkasan)</a></li>
-  <li><a href="#uji-z-dua-sampel" id="toc-uji-z-dua-sampel" class="nav-link" data-scroll-target="#uji-z-dua-sampel"><span class="header-section-number">3.2.2</span> Uji z Dua Sampel</a></li>
+  <li><a href="#keterangan-simbol-dalam-rumus-uji-z-satu-sampel" id="toc-keterangan-simbol-dalam-rumus-uji-z-satu-sampel" class="nav-link" data-scroll-target="#keterangan-simbol-dalam-rumus-uji-z-satu-sampel"><span class="header-section-number">3.2.2</span> Keterangan Simbol dalam Rumus Uji Z satu sampel</a></li>
+  <li><a href="#uji-z-dua-sampel" id="toc-uji-z-dua-sampel" class="nav-link" data-scroll-target="#uji-z-dua-sampel"><span class="header-section-number">3.2.3</span> Uji z Dua Sampel</a></li>
+  <li><a href="#keterangan-simbol-dalam-rumus-uji-z-dua-sampel" id="toc-keterangan-simbol-dalam-rumus-uji-z-dua-sampel" class="nav-link" data-scroll-target="#keterangan-simbol-dalam-rumus-uji-z-dua-sampel"><span class="header-section-number">3.2.4</span> Keterangan Simbol dalam Rumus Uji Z Dua Sampel</a></li>
   </ul></li>
   <li><a href="#distribusi-t-dan-asumsinya" id="toc-distribusi-t-dan-asumsinya" class="nav-link" data-scroll-target="#distribusi-t-dan-asumsinya"><span class="header-section-number">3.3</span> Distribusi t dan Asumsinya</a>
   <ul class="collapse">
-  <li><a href="#asumsi-uji-t" id="toc-asumsi-uji-t" class="nav-link" data-scroll-target="#asumsi-uji-t"><span class="header-section-number">3.3.1</span> Asumsi Uji t</a></li>
-  <li><a href="#qq-plot-memeriksa-normalitas-secara-visual" id="toc-qq-plot-memeriksa-normalitas-secara-visual" class="nav-link" data-scroll-target="#qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">3.3.2</span> QQ-Plot: Memeriksa Normalitas Secara Visual</a></li>
+  <li><a href="#keterangan-simbol-dalam-rumus-uji-t-satu-sampel" id="toc-keterangan-simbol-dalam-rumus-uji-t-satu-sampel" class="nav-link" data-scroll-target="#keterangan-simbol-dalam-rumus-uji-t-satu-sampel"><span class="header-section-number">3.3.1</span> Keterangan Simbol dalam Rumus Uji t Satu Sampel</a></li>
+  <li><a href="#asumsi-uji-t" id="toc-asumsi-uji-t" class="nav-link" data-scroll-target="#asumsi-uji-t"><span class="header-section-number">3.3.2</span> Asumsi Uji t</a></li>
+  <li><a href="#qq-plot-memeriksa-normalitas-secara-visual" id="toc-qq-plot-memeriksa-normalitas-secara-visual" class="nav-link" data-scroll-target="#qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">3.3.3</span> QQ-Plot: Memeriksa Normalitas Secara Visual</a></li>
   </ul></li>
   <li><a href="#uji-t-satu-sampel" id="toc-uji-t-satu-sampel" class="nav-link" data-scroll-target="#uji-t-satu-sampel"><span class="header-section-number">3.4</span> Uji t Satu Sampel</a>
   <ul class="collapse">
@@ -390,11 +364,46 @@ window.Quarto = {
 </section>
 <section id="uji-z" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="uji-z"><span class="header-section-number">3.2</span> Uji z</h2>
+<p>Uji Z (Z-Test) adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan antara nilai rata-rata sampel dengan nilai rata-rata populasi, atau untuk membandingkan dua rata-rata populasi.</p>
+<p>Uji Z menggunakan distribusi normal standar (distribusi Z) untuk menentukan apakah suatu hipotesis dapat diterima atau ditolak berdasarkan nilai Z dan nilai signifikansi (α).</p>
 <section id="uji-z-satu-sampel-ringkasan" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="uji-z-satu-sampel-ringkasan"><span class="header-section-number">3.2.1</span> Uji z Satu Sampel (Ringkasan)</h3>
-<p><span class="math display">\[
-z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
-\]</span></p>
+<p>Uji Z satu sampel adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah rata-rata suatu sampel berbeda secara signifikan dengan rata-rata populasi yang telah diketahui atau ditetapkan.</p>
+<p>Uji ini dilakukan dengan membandingkan rata-rata sampel dengan rata-rata populasi menggunakan distribusi normal standar (Z).</p>
+<p>\[ z = \]</p>
+</section>
+<section id="keterangan-simbol-dalam-rumus-uji-z-satu-sampel" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="keterangan-simbol-dalam-rumus-uji-z-satu-sampel"><span class="header-section-number">3.2.2</span> Keterangan Simbol dalam Rumus Uji Z satu sampel</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Simbol</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(Z)</td>
+<td>Nilai Z hitung.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">({x})</td>
+<td>Rata-rata sampel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">()</td>
+<td>Rata-rata populasi.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">()</td>
+<td>Standar deviasi populasi.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(n)</td>
+<td>Jumlah sampel.</td>
+</tr>
+</tbody>
+</table>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>uji_z1 <span class="ot">&lt;-</span> <span class="cf">function</span>(x, mu0, sigma, <span class="at">arah =</span> <span class="fu">c</span>(<span class="st">"dua"</span>, <span class="st">"kanan"</span>, <span class="st">"kiri"</span>)) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>arah <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(arah)</span>
@@ -411,12 +420,73 @@ z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
 </div>
 </div>
 </section>
-<section id="uji-z-dua-sampel" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="uji-z-dua-sampel"><span class="header-section-number">3.2.2</span> Uji z Dua Sampel</h3>
+<section id="uji-z-dua-sampel" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="uji-z-dua-sampel"><span class="header-section-number">3.2.3</span> Uji z Dua Sampel</h3>
+<p>Uji Z dua sampel adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan antara rata-rata dari dua kelompok sampel yang saling independen (tidak berpasangan).</p>
+<p>Uji ini menggunakan distribusi normal standar (Z) untuk membandingkan rata-rata dua kelompok dan menentukan apakah perbedaan yang ditemukan signifikan secara statistik.</p>
 <p>Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui (atau kedua sampel besar, sehingga s1, s2 dapat dipakai sebagai pengganti):</p>
-<p><span class="math display">\[
-z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
-\]</span></p>
+<p>\[ z = \]</p>
+</section>
+<section id="keterangan-simbol-dalam-rumus-uji-z-dua-sampel" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="keterangan-simbol-dalam-rumus-uji-z-dua-sampel"><span class="header-section-number">3.2.4</span> Keterangan Simbol dalam Rumus Uji Z Dua Sampel</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 62%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Simbol</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(Z)</td>
+<td>Nilai Z hitung.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">({x}_1)</td>
+<td>Rata-rata sampel pertama.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">({x}_2)</td>
+<td>Rata-rata sampel kedua.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(_1)</td>
+<td>Rata-rata populasi pertama.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(_2)</td>
+<td>Rata-rata populasi kedua.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">((_1-_2)_0)</td>
+<td>Selisih rata-rata populasi yang dihipotesiskan dalam hipotesis nol (H₀).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(_1)</td>
+<td>Standar deviasi populasi pertama.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(_2)</td>
+<td>Standar deviasi populasi kedua.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(n_1)</td>
+<td>Jumlah sampel pertama.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(n_2)</td>
+<td>Jumlah sampel kedua.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">()</td>
+<td>Akar kuadrat.</td>
+</tr>
+</tbody>
+</table>
 <p>Biasanya (μ1 − μ2)0 = 0 (“tidak ada perbedaan”).</p>
 <p>Contoh: Sebuah e-commerce membandingkan rata-rata nilai belanja per transaksi di Bandung dan Surabaya. Karena sampel sangat besar, simpangan baku sampel dipakai sebagai σ.</p>
 <div class="cell">
@@ -448,9 +518,50 @@ z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="distribusi-t-dan-asumsinya"><span class="header-section-number">3.3</span> Distribusi t dan Asumsinya</h2>
-<p>Ketika σ diganti dengan s, statistik ̄ <span class="math display">\[
-t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
-\]</span> tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.</p>
+<p>Distribusi t adalah distribusi probabilitas dalam statistika yang digunakan untuk melakukan pengujian hipotesis dan memperkirakan rata-rata populasi, terutama ketika standar deviasi populasi tidak diketahui dan menggunakan standar deviasi sampel sebagai penggantinya.</p>
+<p>Distribusi t memiliki bentuk yang mirip dengan distribusi normal, yaitu berbentuk lonceng dan simetris. Namun, distribusi t memiliki ekor yang lebih tebal dibandingkan distribusi normal karena memperhitungkan ketidakpastian akibat penggunaan sampel.</p>
+<p>Distribusi t sering digunakan dalam uji t, terutama ketika ukuran sampel relatif kecil.</p>
+<p>Ketika σ diganti dengan s, statistik ̄x − μ \[ t = \] tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.</p>
+<section id="keterangan-simbol-dalam-rumus-uji-t-satu-sampel" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="keterangan-simbol-dalam-rumus-uji-t-satu-sampel"><span class="header-section-number">3.3.1</span> Keterangan Simbol dalam Rumus Uji t Satu Sampel</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Simbol</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">(t)</td>
+<td>Nilai t hitung.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">({x})</td>
+<td>Rata-rata sampel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(_0)</td>
+<td>Rata-rata populasi yang dihipotesiskan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">(s)</td>
+<td>Standar deviasi (simpangan baku) sampel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(n)</td>
+<td>Jumlah sampel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">()</td>
+<td>Akar kuadrat dari jumlah sampel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">(s/)</td>
+<td>Standar error rata-rata sampel.</td>
+</tr>
+</tbody>
+</table>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>df_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">30</span>, <span class="dv">100</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">df =</span> df_list,</span>
@@ -467,8 +578,9 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 </div>
 </div>
 <p>Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya df = 5), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.</p>
-<section id="asumsi-uji-t" class="level3" data-number="3.3.1">
-<h3 data-number="3.3.1" class="anchored" data-anchor-id="asumsi-uji-t"><span class="header-section-number">3.3.1</span> Asumsi Uji t</h3>
+</section>
+<section id="asumsi-uji-t" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="asumsi-uji-t"><span class="header-section-number">3.3.2</span> Asumsi Uji t</h3>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -552,8 +664,8 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 </div>
 </div>
 </section>
-<section id="qq-plot-memeriksa-normalitas-secara-visual" class="level3" data-number="3.3.2">
-<h3 data-number="3.3.2" class="anchored" data-anchor-id="qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">3.3.2</span> QQ-Plot: Memeriksa Normalitas Secara Visual</h3>
+<section id="qq-plot-memeriksa-normalitas-secara-visual" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="qq-plot-memeriksa-normalitas-secara-visual"><span class="header-section-number">3.3.3</span> QQ-Plot: Memeriksa Normalitas Secara Visual</h3>
 <p>QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik- titik mengikuti garis lurus.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">113</span>)</span>
@@ -583,9 +695,8 @@ t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="uji-t-satu-sampel"><span class="header-section-number">3.4</span> Uji t Satu Sampel</h2>
-<p><span class="math display">\[
-t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1
-\]</span></p>
+<p>\[ t = \]</p>
+<p>\[ df = n - 1 \]</p>
 <p>Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata lebih dari 24 jam)?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tiket <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">22.5</span>, <span class="fl">27.1</span>, <span class="fl">25.8</span>, <span class="fl">19.4</span>, <span class="fl">30.2</span>, <span class="fl">26.7</span>, <span class="fl">24.9</span>, <span class="fl">21.3</span>, <span class="fl">28.4</span>,</span>
@@ -740,9 +851,7 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
-<p>Statistik uji keduanya: <span class="math display">\[
-t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
-\]</span></p>
+<p>Statistik uji keduanya: \[ t = \]</p>
 <p>Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis lama “pooled boleh jika SD terbesar/terkecil &lt; 2” masih sering diajarkan, tetapi Welch aman di kedua situasi.</p>
 </section>
 <section id="contoh-uji-ab-waktu-checkout" class="level3" data-number="3.5.2">
@@ -866,9 +975,7 @@ mean of x mean of y
 <section id="besar-efek-cohens-d" class="level4">
 <h4 class="anchored" data-anchor-id="besar-efek-cohens-d">Besar Efek: Cohen’s d</h4>
 <p>P-value tidak menunjukkan seberapa besar perbedaannya. Cohen’s d menyatakan selisih mean dalam satuan simpangan baku gabungan:</p>
-<p><span class="math display">\[
-d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
-\]</span></p>
+<p>\[ d = \]</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>data_cohen <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">|d|</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
@@ -954,9 +1061,8 @@ d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
 <p>• Dua perlakuan pada subjek yang sama (misalnya dua merek ban dipasang pada mobil yang sama).</p>
 <p>• Pasangan yang dicocokkan (kembar, pasangan suami–istri, dua titik pantau pada hari yang sama).</p>
 <p>Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i, sehingga uji berpasangan pada dasarnya adalah uji t satu sampel terhadap selisih dengan μd = 0:</p>
-<p><span class="math display">\[
-t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ \text{(banyaknya pasangan)}
-\]</span></p>
+<p>\[ t = \]</p>
+<p>\[ df = n - 1 \]</p>
 <section id="contoh-skor-sebelum-dan-sesudah-pelatihan" class="level3" data-number="3.6.1">
 <h3 data-number="3.6.1" class="anchored" data-anchor-id="contoh-skor-sebelum-dan-sesudah-pelatihan"><span class="header-section-number">3.6.1</span> Contoh: Skor Sebelum dan Sesudah Pelatihan</h3>
 <p>Dua belas karyawan mengikuti tes analisis data sebelum dan sesudah pelatihan tiga hari.</p>

@@ -77,11 +77,27 @@ besar sehingga s ≈ σ dan distribusi t praktis sama dengan normal.
 
 ## Uji z
 
+Uji Z (Z-Test) adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan antara nilai rata-rata sampel dengan nilai rata-rata populasi, atau untuk membandingkan dua rata-rata populasi.
+
+Uji Z menggunakan distribusi normal standar (distribusi Z) untuk menentukan apakah suatu hipotesis dapat diterima atau ditolak berdasarkan nilai Z dan nilai signifikansi (α).
+
 ### Uji z Satu Sampel (Ringkasan)
 
-$$
-z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
-$$
+Uji Z satu sampel adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah rata-rata suatu sampel berbeda secara signifikan dengan rata-rata populasi yang telah diketahui atau ditetapkan.
+
+Uji ini dilakukan dengan membandingkan rata-rata sampel dengan rata-rata populasi menggunakan distribusi normal standar (Z).
+
+\\[ z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} \\]
+
+### Keterangan Simbol dalam Rumus Uji Z satu sampel
+
+| Simbol | Keterangan |
+|:---:|---|
+| \(Z\) | Nilai Z hitung. |
+| \(\bar{x}\) | Rata-rata sampel. |
+| \(\mu\) | Rata-rata populasi. |
+| \(\sigma\) | Standar deviasi populasi. |
+| \(n\) | Jumlah sampel. |
 
 ```{r}
 uji_z1 <- function(x, mu0, sigma, arah = c("dua", "kanan", "kiri")) {
@@ -97,12 +113,31 @@ round(uji_z1(berat, mu0 = 250, sigma = 6), 4)
 
 ### Uji z Dua Sampel
 
+Uji Z dua sampel adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan yang signifikan antara rata-rata dari dua kelompok sampel yang saling independen (tidak berpasangan).
+
+Uji ini menggunakan distribusi normal standar (Z) untuk membandingkan rata-rata dua kelompok dan menentukan apakah perbedaan yang ditemukan signifikan secara statistik.
+
 Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui (atau kedua sampel besar,
 sehingga s1, s2 dapat dipakai sebagai pengganti):
 
-$$
-z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}
-$$
+\\[ z = \frac{(\bar{x}\_1 - \bar{x}\_2) - (\mu_1 - \mu_2)\_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}} \\]
+
+
+### Keterangan Simbol dalam Rumus Uji Z Dua Sampel
+
+| Simbol | Keterangan |
+|:---:|---|
+| \(Z\) | Nilai Z hitung. |
+| \(\bar{x}_1\) | Rata-rata sampel pertama. |
+| \(\bar{x}_2\) | Rata-rata sampel kedua. |
+| \(\mu_1\) | Rata-rata populasi pertama. |
+| \(\mu_2\) | Rata-rata populasi kedua. |
+| \((\mu_1-\mu_2)_0\) | Selisih rata-rata populasi yang dihipotesiskan dalam hipotesis nol (H₀). |
+| \(\sigma_1\) | Standar deviasi populasi pertama. |
+| \(\sigma_2\) | Standar deviasi populasi kedua. |
+| \(n_1\) | Jumlah sampel pertama. |
+| \(n_2\) | Jumlah sampel kedua. |
+| \(\sqrt{\phantom{x}}\) | Akar kuadrat. |
 
 Biasanya (μ1 − μ2)0 = 0 (“tidak ada perbedaan”).
 
@@ -132,11 +167,27 @@ value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai
 
 ## Distribusi t dan Asumsinya
 
-Ketika σ diganti dengan s, statistik ̄
-$$
-t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
-$$
-tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
+Distribusi t adalah distribusi probabilitas dalam statistika yang digunakan untuk melakukan pengujian hipotesis dan memperkirakan rata-rata populasi, terutama ketika standar deviasi populasi tidak diketahui dan menggunakan standar deviasi sampel sebagai penggantinya.
+
+Distribusi t memiliki bentuk yang mirip dengan distribusi normal, yaitu berbentuk lonceng dan simetris. Namun, distribusi t memiliki ekor yang lebih tebal dibandingkan distribusi normal karena memperhitungkan ketidakpastian akibat penggunaan sampel.
+
+Distribusi t sering digunakan dalam uji t, terutama ketika ukuran sampel relatif kecil.
+
+Ketika σ diganti dengan s, statistik ̄x − μ \\[ t = \frac{\bar{x} - \mu}{s / \sqrt{n}} \\]  tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
+
+
+### Keterangan Simbol dalam Rumus Uji t Satu Sampel
+
+| Simbol | Keterangan |
+|:---:|---|
+| \(t\) | Nilai t hitung. |
+| \(\bar{x}\) | Rata-rata sampel. |
+| \(\mu_0\) | Rata-rata populasi yang dihipotesiskan. |
+| \(s\) | Standar deviasi (simpangan baku) sampel. |
+| \(n\) | Jumlah sampel. |
+| \(\sqrt{n}\) | Akar kuadrat dari jumlah sampel. |
+| \(s/\sqrt{n}\) | Standar error rata-rata sampel. |
+
 
 ```{r}
 df_list <- c(2, 5, 10, 30, 100)
@@ -238,9 +289,9 @@ Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandak
 
 ## Uji t Satu Sampel
 
-$$
-t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}, \qquad df = n - 1
-$$
+\\[ t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \\]
+
+\\[ df = n - 1 \\]
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama
 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata
@@ -339,10 +390,7 @@ knitr::kable(
 )
 ```
 
-Statistik uji keduanya: 
-$$
-t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
-$$
+Statistik uji keduanya: \\[ t = \frac{(\bar{x}\_1 - \bar{x}\_2) - 0}{SE} \\]
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis
@@ -421,9 +469,7 @@ t.test(desain_A, desain_B, var.equal = TRUE)$p.value # pooled, sebagai pembandin
 P-value tidak menunjukkan seberapa besar perbedaannya. Cohen’s d menyatakan selisih mean
 dalam satuan simpangan baku gabungan:
 
-$$
-d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
-$$
+\\[ d = \frac{\bar{x}\_1 - \bar{x}\_2}{s_p} \\]
 
 ```{r}
 data_cohen <- data.frame(
@@ -492,9 +538,9 @@ satu nilai di kelompok lain:
 Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i, sehingga uji berpasangan pada
 dasarnya adalah uji t satu sampel terhadap selisih dengan μd = 0:
 
-$$
-t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}, \qquad df = n - 1 \ \text{(banyaknya pasangan)}
-$$
+\\[ t = \frac{\bar{d} - 0}{s_d / \sqrt{n}} \\]
+
+\\[ df = n - 1 \quad \text{(banyaknya pasangan)} \\]
 
 ### Contoh: Skor Sebelum dan Sesudah Pelatihan
 
