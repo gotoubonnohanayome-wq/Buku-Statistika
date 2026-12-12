@@ -4675,8 +4675,9 @@ ditetapkan.
 Uji ini dilakukan dengan membandingkan rata-rata sampel dengan rata-rata
 populasi menggunakan distribusi normal standar (Z).
 
-\textbackslash{[} z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
-\textbackslash{]}
+\[
+z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+\]
 
 \subsection{Keterangan Simbol dalam Rumus Uji Z satu
 sampel}\label{keterangan-simbol-dalam-rumus-uji-z-satu-sampel}
@@ -4731,9 +4732,9 @@ Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui
 (atau kedua sampel besar, sehingga s1, s2 dapat dipakai sebagai
 pengganti):
 
-\textbackslash{[} z =
-\frac{(\bar{x}\_1 - \bar{x}\_2) - (\mu_1 - \mu_2)\_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
-\textbackslash{]}
+\[
+z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
+\]
 
 \subsection{Keterangan Simbol dalam Rumus Uji Z Dua
 Sampel}\label{keterangan-simbol-dalam-rumus-uji-z-dua-sampel}
@@ -4828,11 +4829,15 @@ ketidakpastian akibat penggunaan sampel.
 Distribusi t sering digunakan dalam uji t, terutama ketika ukuran sampel
 relatif kecil.
 
-Ketika σ diganti dengan s, statistik ̄x − μ \textbackslash{[} t =
-\frac{\bar{x} - \mu}{s / \sqrt{n}} \textbackslash{]} tidak lagi
-berdistribusi normal baku, melainkan distribusi t dengan derajat bebas
-df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian
-tambahan dari menaksir σ.
+Ketika σ diganti dengan s, statistik
+
+\[
+t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
+\]
+
+tidak lagi berdistribusi normal baku, melainkan distribusi t dengan
+derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi
+ketidak pastian tambahan dari menaksir σ.
 
 \subsection{Keterangan Simbol dalam Rumus Uji t Satu
 Sampel}\label{keterangan-simbol-dalam-rumus-uji-t-satu-sampel}
@@ -4983,10 +4988,13 @@ menandakan outlier.
 
 \section{Uji t Satu Sampel}\label{uji-t-satu-sampel}
 
-\textbackslash{[} t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
-\textbackslash{]}
+\[
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+\]
 
-\textbackslash{[} df = n - 1 \textbackslash{]}
+\[
+df = n - 1
+\]
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian
 tiket paling lama 24 jam. Manajer mengambil sampel acak 18 tiket bulan
@@ -5166,8 +5174,11 @@ Fungsi R & t.test(x, y, var.equal = TRUE) & t.test(x, y) (bawaan R) \\
 \end{longtable}
 }
 
-Statistik uji keduanya: \textbackslash{[} t =
-\frac{(\bar{x}\_1 - \bar{x}\_2) - 0}{SE} \textbackslash{]}
+Statistik uji keduanya:
+
+\[
+t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
+\]
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda
@@ -5303,8 +5314,9 @@ mean of x mean of y
 P-value tidak menunjukkan seberapa besar perbedaannya. Cohen's d
 menyatakan selisih mean dalam satuan simpangan baku gabungan:
 
-\textbackslash{[} d = \frac{\bar{x}\_1 - \bar{x}\_2}{s_p}
-\textbackslash{]}
+\[
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+\]
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -5406,11 +5418,13 @@ Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i,
 sehingga uji berpasangan pada dasarnya adalah uji t satu sampel terhadap
 selisih dengan μd = 0:
 
-\textbackslash{[} t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}
-\textbackslash{]}
+\[
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}
+\]
 
-\textbackslash{[} df = n - 1 \quad \text{(banyaknya pasangan)}
-\textbackslash{]}
+\[
+df = n - 1 \quad \text{(banyaknya pasangan)}
+\]
 
 \subsection{Contoh: Skor Sebelum dan Sesudah
 Pelatihan}\label{contoh-skor-sebelum-dan-sesudah-pelatihan}

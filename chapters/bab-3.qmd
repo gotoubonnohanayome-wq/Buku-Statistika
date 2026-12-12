@@ -87,7 +87,9 @@ Uji Z satu sampel adalah metode pengujian hipotesis dalam statistika yang diguna
 
 Uji ini dilakukan dengan membandingkan rata-rata sampel dengan rata-rata populasi menggunakan distribusi normal standar (Z).
 
-\\[ z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} \\]
+$$
+z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
+$$
 
 ### Keterangan Simbol dalam Rumus Uji Z satu sampel
 
@@ -120,8 +122,9 @@ Uji ini menggunakan distribusi normal standar (Z) untuk membandingkan rata-rata 
 Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui (atau kedua sampel besar,
 sehingga s1, s2 dapat dipakai sebagai pengganti):
 
-\\[ z = \frac{(\bar{x}\_1 - \bar{x}\_2) - (\mu_1 - \mu_2)\_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}} \\]
-
+$$
+z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
+$$
 
 ### Keterangan Simbol dalam Rumus Uji Z Dua Sampel
 
@@ -173,8 +176,13 @@ Distribusi t memiliki bentuk yang mirip dengan distribusi normal, yaitu berbentu
 
 Distribusi t sering digunakan dalam uji t, terutama ketika ukuran sampel relatif kecil.
 
-Ketika σ diganti dengan s, statistik ̄x − μ \\[ t = \frac{\bar{x} - \mu}{s / \sqrt{n}} \\]  tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
+Ketika σ diganti dengan s, statistik
 
+$$
+t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
+$$
+
+tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
 
 ### Keterangan Simbol dalam Rumus Uji t Satu Sampel
 
@@ -289,9 +297,13 @@ Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandak
 
 ## Uji t Satu Sampel
 
-\\[ t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \\]
+$$
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+$$
 
-\\[ df = n - 1 \\]
+$$
+df = n - 1
+$$
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama
 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata
@@ -390,7 +402,11 @@ knitr::kable(
 )
 ```
 
-Statistik uji keduanya: \\[ t = \frac{(\bar{x}\_1 - \bar{x}\_2) - 0}{SE} \\]
+Statistik uji keduanya: 
+
+$$
+t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
+$$
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis
@@ -469,7 +485,9 @@ t.test(desain_A, desain_B, var.equal = TRUE)$p.value # pooled, sebagai pembandin
 P-value tidak menunjukkan seberapa besar perbedaannya. Cohen’s d menyatakan selisih mean
 dalam satuan simpangan baku gabungan:
 
-\\[ d = \frac{\bar{x}\_1 - \bar{x}\_2}{s_p} \\]
+$$
+d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
+$$
 
 ```{r}
 data_cohen <- data.frame(
@@ -538,9 +556,13 @@ satu nilai di kelompok lain:
 Kuncinya: analisis dilakukan pada selisih di = xsesudah,i −xsebelum,i, sehingga uji berpasangan pada
 dasarnya adalah uji t satu sampel terhadap selisih dengan μd = 0:
 
-\\[ t = \frac{\bar{d} - 0}{s_d / \sqrt{n}} \\]
+$$
+t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}
+$$
 
-\\[ df = n - 1 \quad \text{(banyaknya pasangan)} \\]
+$$
+df = n - 1 \quad \text{(banyaknya pasangan)}
+$$
 
 ### Contoh: Skor Sebelum dan Sesudah Pelatihan
 
