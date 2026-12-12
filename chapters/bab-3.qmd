@@ -91,9 +91,6 @@ $$
 z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}
 $$
 
-### Keterangan Simbol dalam Rumus Uji Z satu sampel
-
-
 | Simbol | Keterangan |
 |:---:|---|
 | $Z$ | Nilai Z hitung. |
@@ -126,9 +123,6 @@ sehingga s1, s2 dapat dipakai sebagai pengganti):
 $$
 z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}
 $$
-
-### Keterangan Simbol dalam Rumus Uji Z Dua Sampel
-
 
 | Simbol | Keterangan |
 |:---:|---|
@@ -184,11 +178,6 @@ $$
 t = \frac{\bar{x} - \mu}{s / \sqrt{n}}
 $$
 
-tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
-
-### Keterangan Simbol dalam Rumus Uji t Satu Sampel
-
-
 | Simbol | Keterangan |
 |:---:|---|
 | $t$ | Nilai t hitung. |
@@ -198,6 +187,8 @@ tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat beba
 | $n$ | Jumlah sampel. |
 | $\sqrt{n}$ | Akar kuadrat dari jumlah sampel. |
 | $s/\sqrt{n}$ | Standar error rata-rata sampel. |
+
+tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat bebas df. Distribusi t berekor lebih tebal untuk mengakomodasi ketidak pastian tambahan dari menaksir σ.
 
 ```{r}
 df_list <- c(2, 5, 10, 30, 100)
