@@ -93,13 +93,14 @@ $$
 
 ### Keterangan Simbol dalam Rumus Uji Z satu sampel
 
+
 | Simbol | Keterangan |
 |:---:|---|
-| \(Z\) | Nilai Z hitung. |
-| \(\bar{x}\) | Rata-rata sampel. |
-| \(\mu\) | Rata-rata populasi. |
-| \(\sigma\) | Standar deviasi populasi. |
-| \(n\) | Jumlah sampel. |
+| $Z$ | Nilai Z hitung. |
+| $\bar{x}$ | Rata-rata sampel. |
+| $\mu$ | Rata-rata populasi. |
+| $\sigma$ | Standar deviasi populasi. |
+| $n$ | Jumlah sampel. |
 
 ```{r}
 uji_z1 <- function(x, mu0, sigma, arah = c("dua", "kanan", "kiri")) {
@@ -128,19 +129,20 @@ $$
 
 ### Keterangan Simbol dalam Rumus Uji Z Dua Sampel
 
+
 | Simbol | Keterangan |
 |:---:|---|
-| \(Z\) | Nilai Z hitung. |
-| \(\bar{x}_1\) | Rata-rata sampel pertama. |
-| \(\bar{x}_2\) | Rata-rata sampel kedua. |
-| \(\mu_1\) | Rata-rata populasi pertama. |
-| \(\mu_2\) | Rata-rata populasi kedua. |
-| \((\mu_1-\mu_2)_0\) | Selisih rata-rata populasi yang dihipotesiskan dalam hipotesis nol (H₀). |
-| \(\sigma_1\) | Standar deviasi populasi pertama. |
-| \(\sigma_2\) | Standar deviasi populasi kedua. |
-| \(n_1\) | Jumlah sampel pertama. |
-| \(n_2\) | Jumlah sampel kedua. |
-| \(\sqrt{\phantom{x}}\) | Akar kuadrat. |
+| $Z$ | Nilai Z hitung. |
+| $\bar{x}_1$ | Rata-rata sampel pertama. |
+| $\bar{x}_2$ | Rata-rata sampel kedua. |
+| $\mu_1$ | Rata-rata populasi pertama. |
+| $\mu_2$ | Rata-rata populasi kedua. |
+| $(\mu_1-\mu_2)_0$ | Selisih rata-rata populasi yang dihipotesiskan dalam hipotesis nol (H₀). |
+| $\sigma_1$ | Standar deviasi populasi pertama. |
+| $\sigma_2$ | Standar deviasi populasi kedua. |
+| $n_1$ | Jumlah sampel pertama. |
+| $n_2$ | Jumlah sampel kedua. |
+| $\sqrt{\phantom{x}}$ | Akar kuadrat. |
 
 Biasanya (μ1 − μ2)0 = 0 (“tidak ada perbedaan”).
 
@@ -186,16 +188,16 @@ tidak lagi berdistribusi normal baku, melainkan distribusi t dengan derajat beba
 
 ### Keterangan Simbol dalam Rumus Uji t Satu Sampel
 
+
 | Simbol | Keterangan |
 |:---:|---|
-| \(t\) | Nilai t hitung. |
-| \(\bar{x}\) | Rata-rata sampel. |
-| \(\mu_0\) | Rata-rata populasi yang dihipotesiskan. |
-| \(s\) | Standar deviasi (simpangan baku) sampel. |
-| \(n\) | Jumlah sampel. |
-| \(\sqrt{n}\) | Akar kuadrat dari jumlah sampel. |
-| \(s/\sqrt{n}\) | Standar error rata-rata sampel. |
-
+| $t$ | Nilai t hitung. |
+| $\bar{x}$ | Rata-rata sampel. |
+| $\mu_0$ | Rata-rata populasi yang dihipotesiskan. |
+| $s$ | Standar deviasi (simpangan baku) sampel. |
+| $n$ | Jumlah sampel. |
+| $\sqrt{n}$ | Akar kuadrat dari jumlah sampel. |
+| $s/\sqrt{n}$ | Standar error rata-rata sampel. |
 
 ```{r}
 df_list <- c(2, 5, 10, 30, 100)
@@ -272,6 +274,10 @@ knitr::kable(
 
 ### QQ-Plot: Memeriksa Normalitas Secara Visual
 
+QQ-Plot (Quantile-Quantile Plot) adalah metode grafik dalam statistika yang digunakan untuk memeriksa apakah suatu data mengikuti distribusi tertentu, terutama distribusi normal, dengan membandingkan kuantil data sampel dengan kuantil distribusi teoretis.
+
+QQ-Plot digunakan untuk mengetahui apakah data berdistribusi normal secara visual melalui pola titik-titik yang terbentuk pada grafik.
+
 QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik-
 titik mengikuti garis lurus.
 
@@ -297,13 +303,28 @@ Pola melengkung menandakan kemencengan; satu titik yang jauh dari garis menandak
 
 ## Uji t Satu Sampel
 
+Uji t satu sampel adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah rata-rata dari satu kelompok sampel berbeda secara signifikan dengan nilai rata-rata populasi yang telah ditentukan atau dihipotesiskan.
+
+Uji ini menggunakan distribusi t (Student's t-Distribution) dan biasanya digunakan ketika standar deviasi populasi tidak diketahui, sehingga menggunakan standar deviasi sampel sebagai penggantinya.
+
 $$
 t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
 $$
 
+- $t$ = Nilai t hitung.
+- $\bar{x}$ = Rata-rata sampel.
+- $\mu_0$ = Rata-rata populasi yang dihipotesiskan.
+- $s$ = Standar deviasi (simpangan baku) sampel.
+- $n$ = Jumlah sampel.
+- $\sqrt{n}$ = Akar kuadrat dari jumlah sampel.
+
 $$
 df = n - 1
 $$
+
+- $df$ = Derajat kebebasan (*degrees of freedom*).
+- $n$ = Jumlah sampel.
+- $1$ = Pengurangan satu dalam perhitungan derajat kebebasan.
 
 Contoh: Divisi customer support menargetkan rata-rata waktu penyelesaian tiket paling lama
 24 jam. Manajer mengambil sampel acak 18 tiket bulan ini. Apakah target terlampaui (rata-rata
@@ -363,6 +384,10 @@ jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.
 
 ## Uji t Dua Sampel Independen
 
+Uji t dua sampel independen adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan rata-rata yang signifikan antara dua kelompok sampel yang saling independen atau tidak berpasangan.
+
+Uji ini menggunakan distribusi t (Student's t-Distribution) untuk membandingkan rata-rata dua kelompok yang tidak memiliki hubungan atau keterkaitan satu sama lain. Uji t dua sampel independen biasanya digunakan ketika standar deviasi populasi tidak diketahui.
+
 Dipakai untuk membandingkan mean dua kelompok berbeda yang tidak saling berpasangan.
 
 ### Dua Versi: Pooled dan Welch
@@ -407,6 +432,12 @@ Statistik uji keduanya:
 $$
 t = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{SE}
 $$
+
+- $t$ = Nilai t hitung.
+- $\bar{x}_1$ = Rata-rata sampel pertama.
+- $\bar{x}_2$ = Rata-rata sampel kedua.
+- $0$ = Selisih rata-rata yang dihipotesiskan dalam hipotesis nol (H₀).
+- $SE$ = Standar error dari selisih dua rata-rata sampel.
 
 Rekomendasi modern: gunakan Welch sebagai bawaan. Jika varians memang
 sama, hasil Welch hampir identik dengan pooled; jika varians berbeda (terutama dengan ukuran kelompok tidak seimbang), uji pooled bisa sangat menyesatkan. Aturan praktis
@@ -489,6 +520,11 @@ $$
 d = \frac{\bar{x}_1 - \bar{x}_2}{s_p}
 $$
 
+- $d$ = Nilai Cohen's d (ukuran efek).
+- $\bar{x}_1$ = Rata-rata sampel pertama.
+- $\bar{x}_2$ = Rata-rata sampel kedua.
+- $s_p$ = Standar deviasi gabungan (*pooled standard deviation*).
+
 ```{r}
 data_cohen <- data.frame(
   `|d|` = c(
@@ -544,6 +580,10 @@ Uji pooled menolak H0 yang benar jauh lebih sering dari 5%, sedangkan Welch teta
 
 ## Uji t Berpasangan
 
+Uji t berpasangan adalah metode pengujian hipotesis dalam statistika yang digunakan untuk mengetahui apakah terdapat perbedaan rata-rata yang signifikan antara dua pengukuran yang saling berhubungan atau berpasangan pada kelompok sampel yang sama.
+
+Uji ini biasanya digunakan untuk membandingkan kondisi sebelum dan sesudah suatu perlakuan (pre-test dan post-test) untuk mengetahui apakah perlakuan tersebut menghasilkan perubahan yang signifikan.
+
 Data berpasangan muncul ketika setiap nilai di satu kelompok terhubung secara alami dengan
 satu nilai di kelompok lain:
 
@@ -560,9 +600,20 @@ $$
 t = \frac{\bar{d} - 0}{s_d / \sqrt{n}}
 $$
 
+- $t$ = Nilai t hitung.
+- $\bar{d}$ = Rata-rata selisih antara dua pengukuran.
+- $0$ = Selisih rata-rata yang dihipotesiskan dalam H₀.
+- $s_d$ = Standar deviasi dari selisih pasangan data.
+- $n$ = Jumlah pasangan sampel.
+- $\sqrt{n}$ = Akar kuadrat dari jumlah pasangan sampel.
+
 $$
 df = n - 1 \quad \text{(banyaknya pasangan)}
 $$
+
+- $df$ = Derajat kebebasan (*degrees of freedom*).
+- $n$ = Jumlah pasangan sampel.
+- $1$ = Pengurangan satu dalam perhitungan derajat kebebasan.
 
 ### Contoh: Skor Sebelum dan Sesudah Pelatihan
 
