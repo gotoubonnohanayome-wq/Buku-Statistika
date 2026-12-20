@@ -322,6 +322,8 @@ window.Quarto = {
 
 <section id="konsep-desain-faktorial" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="konsep-desain-faktorial"><span class="header-section-number">5.1</span> Konsep Desain Faktorial</h2>
+<p>Desain faktorial adalah rancangan penelitian yang melibatkan dua faktor atau lebih untuk mengetahui pengaruh masing-masing faktor serta pengaruh interaksi antar faktor terhadap suatu variabel respons.</p>
+<p>Desain ini biasanya digunakan dalam ANOVA dua arah (Two-Way ANOVA).</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 31%">
@@ -478,6 +480,8 @@ window.Quarto = {
 </section>
 <section id="efek-utama-dan-efek-interaksi" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="efek-utama-dan-efek-interaksi"><span class="header-section-number">5.2</span> Efek Utama dan Efek Interaksi</h2>
+<p>Efek utama adalah pengaruh masing-masing faktor secara terpisah terhadap variabel respons, dengan memperhitungkan atau merata-ratakan level faktor lainnya.</p>
+<p>Efek interaksi adalah kondisi ketika pengaruh suatu faktor terhadap variabel respons bergantung pada tingkat atau level faktor lainnya.</p>
 <section id="tabel-mean-sel-dan-mean-marginal" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="tabel-mean-sel-dan-mean-marginal"><span class="header-section-number">5.2.1</span> Tabel Mean Sel dan Mean Marginal</h3>
 <div class="cell">
@@ -565,6 +569,7 @@ window.Quarto = {
 </section>
 <section id="plot-interaksi" class="level3" data-number="5.2.2">
 <h3 data-number="5.2.2" class="anchored" data-anchor-id="plot-interaksi"><span class="header-section-number">5.2.2</span> Plot Interaksi</h3>
+<p>Plot interaksi adalah grafik yang digunakan dalam desain faktorial atau ANOVA dua arah untuk melihat apakah terdapat interaksi antara dua faktor terhadap variabel respons.</p>
 <p>Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(<span class="at">x.factor =</span> iklan<span class="sc">$</span>platform, <span class="at">trace.factor =</span> iklan<span class="sc">$</span>format, <span class="at">response =</span> iklan<span class="sc">$</span>ctr,</span>
@@ -622,9 +627,19 @@ Gambar&nbsp;5.2: Empat pola khas efek utama dan interaksi
 </section>
 <section id="model-dan-dekomposisi-variasi" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="model-dan-dekomposisi-variasi"><span class="header-section-number">5.3</span> Model dan Dekomposisi Variasi</h2>
+<p>Dalam desain faktorial, model dan dekomposisi variasi digunakan untuk menjelaskan bagaimana beberapa faktor memengaruhi variabel respons serta bagaimana variasi total data dibagi menjadi beberapa sumber variasi.</p>
 <section id="model-two-way-anova" class="level3" data-number="5.3.1">
 <h3 data-number="5.3.1" class="anchored" data-anchor-id="model-two-way-anova"><span class="header-section-number">5.3.1</span> Model Two-Way ANOVA</h3>
+<p>Two-Way ANOVA adalah metode analisis statistik yang digunakan untuk mengetahui pengaruh dua faktor independen terhadap satu variabel respons secara bersamaan, serta menguji apakah terdapat interaksi antara kedua faktor tersebut.</p>
 <p><span class="math display">\[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]</span></p>
+<ul>
+<li><span class="math inline">\(Y_{ijk}\)</span> = nilai pengamatan pada faktor A level ke-<span class="math inline">\(i\)</span>, faktor B level ke-<span class="math inline">\(j\)</span>, dan ulangan ke-<span class="math inline">\(k\)</span>.</li>
+<li><span class="math inline">\(\mu\)</span> = rata-rata keseluruhan (<em>grand mean</em>).</li>
+<li><span class="math inline">\(\alpha_i\)</span> = efek utama faktor A.</li>
+<li><span class="math inline">\(\beta_j\)</span> = efek utama faktor B.</li>
+<li><span class="math inline">\((\alpha\beta)_{ij}\)</span> = efek interaksi antara faktor A dan faktor B.</li>
+<li><span class="math inline">\(\varepsilon_{ijk}\)</span> = kesalahan atau galat pengamatan.</li>
+</ul>
 <p>dengan <span class="math inline">\(\alpha_i\)</span> = efek taraf ke-<span class="math inline">\(i\)</span> faktor A, <span class="math inline">\(\beta_j\)</span> = efek taraf ke-<span class="math inline">\(j\)</span> faktor B, <span class="math inline">\((\alpha\beta)_{ij}\)</span> = efek interaksi, dan <span class="math inline">\(\varepsilon_{ijk}\)</span> = galat acak.</p>
 </section>
 <section id="tiga-pasang-hipotesis" class="level3" data-number="5.3.2">
@@ -710,6 +725,8 @@ Gambar&nbsp;5.2: Empat pola khas efek utama dan interaksi
 </section>
 <section id="tabel-two-way-anova" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="tabel-two-way-anova"><span class="header-section-number">5.4</span> Tabel Two-Way ANOVA</h2>
+<p>Tabel Two-Way ANOVA adalah tabel yang digunakan untuk menyajikan hasil analisis pengaruh dua faktor terhadap satu variabel respons, termasuk pengaruh interaksi antara kedua faktor tersebut.</p>
+<p>Tabel ini terdiri atas sumber variasi, jumlah kuadrat (SS), derajat kebebasan (df), kuadrat tengah (MS), nilai F, dan nilai signifikansi (p-value).</p>
 <section id="perhitungan-manual" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="perhitungan-manual"><span class="header-section-number">5.4.1</span> Perhitungan Manual</h3>
 <div class="cell">
@@ -855,6 +872,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 data-number="5.4.3" class="anchored" data-anchor-id="besar-efek-partial-eta-squared"><span class="header-section-number">5.4.3</span> Besar Efek: Partial Eta Squared</h3>
 <p>Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah <strong>partial eta squared</strong>: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.</p>
 <p><span class="math display">\[\eta_p^2 = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}\]</span></p>
+<ul>
+<li><span class="math inline">\(\eta_p^2\)</span> = <em>Partial Eta-Squared</em> (ukuran besar pengaruh parsial).</li>
+<li><span class="math inline">\(SS_{\text{efek}}\)</span> = jumlah kuadrat dari efek yang sedang diuji, misalnya faktor A, faktor B, atau interaksi A × B.</li>
+<li><span class="math inline">\(SS_E\)</span> = jumlah kuadrat galat (<em>Error Sum of Squares</em>).</li>
+</ul>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">setNames</span>(SS[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">/</span> (SS[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">+</span> SSE), <span class="fu">c</span>(<span class="st">"Format"</span>, <span class="st">"Platform"</span>, <span class="st">"Interaksi"</span>)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -866,6 +888,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="menafsirkan-hasil-two-way-anova" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="menafsirkan-hasil-two-way-anova"><span class="header-section-number">5.5</span> Menafsirkan Hasil Two-Way ANOVA</h2>
+<p>Menafsirkan hasil Two-Way ANOVA adalah proses memahami hasil pengujian statistik untuk mengetahui apakah faktor A, faktor B, dan interaksi antara kedua faktor tersebut berpengaruh secara signifikan terhadap variabel respons.</p>
 <section id="urutan-menafsirkan" class="level3" data-number="5.5.1">
 <h3 data-number="5.5.1" class="anchored" data-anchor-id="urutan-menafsirkan"><span class="header-section-number">5.5.1</span> Urutan Menafsirkan</h3>
 <table class="caption-top table">
@@ -1094,6 +1117,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="asumsi-dan-data-tidak-seimbang" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="asumsi-dan-data-tidak-seimbang"><span class="header-section-number">5.6</span> Asumsi dan Data Tidak Seimbang</h2>
+<p>Dalam Two-Way ANOVA, terdapat beberapa asumsi statistik yang harus diperhatikan agar hasil analisis dapat diinterpretasikan dengan tepat. Selain itu, peneliti perlu memahami kondisi data tidak seimbang (unbalanced data), yaitu ketika jumlah pengamatan pada setiap kombinasi perlakuan tidak sama.</p>
 <section id="asumsi" class="level3" data-number="5.6.1">
 <h3 data-number="5.6.1" class="anchored" data-anchor-id="asumsi"><span class="header-section-number">5.6.1</span> Asumsi</h3>
 <p>Asumsinya sama dengan One-Way ANOVA, diterapkan pada <strong>setiap sel</strong>: observasi independen, residual kira-kira normal, dan varians antarsel kira-kira sama.</p>
@@ -1548,7 +1572,7 @@ Gambar&nbsp;5.7: QQ-plot residual dan residual vs fitted (warpbreaks)
 </section>
 <section id="tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol">Tugas 5: Tukey HSD untuk tegangan di setiap jenis wol</h4>
-<p>```nom id=“w8k3pa” #| label: tugas5-tukey-wb</p>
+<p>```vou id=“w8k3pa” #| label: tugas5-tukey-wb</p>
 </section>
 </section>
 </section>

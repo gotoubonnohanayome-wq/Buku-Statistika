@@ -44,11 +44,36 @@ Pendekatan 15 uji t "menemukan" perbedaan palsu jauh lebih sering dari 5%, sedan
 
 ## Uji F: Membandingkan Dua Varians
 
+Uji F (F-test) untuk membandingkan dua varians adalah metode statistik yang digunakan untuk mengetahui apakah dua kelompok data memiliki varians (tingkat penyebaran data) yang sama atau berbeda secara signifikan.
+
+Uji F dilakukan dengan membandingkan varians dari dua populasi atau dua kelompok sampel. Tujuannya adalah mengetahui apakah kedua kelompok mempunyai tingkat keragaman data yang relatif sama.
+
+Uji F digunakan untuk:
+
+- Mengetahui apakah dua kelompok data memiliki varians yang sama.
+- Membandingkan tingkat penyebaran atau keragaman antara dua kelompok.
+- Menguji homogenitas varians sebagai salah satu asumsi dalam analisis statistik tertentu.
+
 ### Distribusi F
+
+Distribusi F adalah distribusi probabilitas kontinu yang digunakan dalam statistika untuk membandingkan dua varians atau menguji apakah terdapat perbedaan yang signifikan antara varians dari dua kelompok data.
+
+Distribusi F sering digunakan dalam Uji F, analisis varians (ANOVA), dan pengujian homogenitas varians.
+
+Distribusi ini dikembangkan berdasarkan perbandingan dua varians sampel yang masing-masing berasal dari populasi berdistribusi normal.
 
 Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti distribusi F dengan dua derajat bebas:
 
 $$F = \frac{s_1^2}{s_2^2} \sim F(df_1 = n_1 - 1,\; df_2 = n_2 - 1)$$
+
+- $F$ = nilai statistik Uji F.
+- $S_1^2$ = varians sampel pertama.
+- $S_2^2$ = varians sampel kedua.
+- $n_1$ = jumlah data pada sampel pertama.
+- $n_2$ = jumlah data pada sampel kedua.
+- $df_1$ = derajat kebebasan pembilang.
+- $df_2$ = derajat kebebasan penyebut.
+- $\sim$ = mengikuti distribusi.
 
 Sifat distribusi F: nilainya selalu positif, menjulur kanan, dan berpusat di sekitar 1 (rasio varians yang sama).
 
@@ -99,7 +124,15 @@ var.test(mesin_A, mesin_B)
 
 ## Logika One-Way ANOVA
 
+One-Way ANOVA (Analysis of Variance) adalah metode analisis statistik yang digunakan untuk mengetahui apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih berdasarkan satu faktor atau variabel bebas.
+
+Logika utama One-Way ANOVA adalah membandingkan variasi antar kelompok (between-group variation) dengan variasi di dalam kelompok (within-group variation).
+
 ### Hipotesis
+
+Dalam One-Way ANOVA, hipotesis digunakan untuk menguji apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih berdasarkan satu faktor atau variabel bebas.
+
+Terdapat dua jenis hipotesis, yaitu hipotesis nol (H₀) dan hipotesis alternatif (H₁).
 
 Untuk $k$ kelompok (satu faktor dengan $k$ taraf):
 
@@ -108,6 +141,10 @@ $$H_0: \mu_1 = \mu_2 = \cdots = \mu_k \qquad H_1: \text{setidaknya satu } \mu_j 
 $H_1$ bukan "semua mean berbeda". Menolak $H_0$ hanya berarti ada perbedaan di suatu tempat; uji lanjut (post-hoc) diperlukan untuk menunjukkan *di mana*.
 
 ### Antarkelompok vs Dalam Kelompok
+
+Variasi antarkelompok adalah ukuran seberapa jauh rata-rata setiap kelompok berbeda dari rata-rata keseluruhan (grand mean).
+
+Variasi dalam kelompok adalah ukuran seberapa jauh setiap nilai individu menyimpang dari rata-rata kelompoknya masing-masing.
 
 Perhatikan dua skenario dengan mean kelompok yang sama persis:
 
@@ -154,6 +191,10 @@ Jika $H_0$ benar, keduanya menaksir varians yang sama sehingga $F \approx 1$. Ni
 
 ## Dekomposisi Variasi
 
+Dekomposisi variasi adalah proses memisahkan total variasi data menjadi dua bagian utama, yaitu variasi antarkelompok (Between-Group Variation) dan variasi dalam kelompok (Within-Group Variation).
+
+Dalam One-Way ANOVA, dekomposisi variasi digunakan untuk mengetahui sumber perbedaan data dan menentukan apakah rata-rata beberapa kelompok berbeda secara signifikan.
+
 ### Rumus
 
 Notasi: $k$ kelompok, $n_j$ observasi di kelompok $j$, $N = \sum n_j$, $\bar{y}_j$ = mean kelompok $j$, $\bar{y}$ = mean keseluruhan (*grand mean*).
@@ -165,6 +206,21 @@ Notasi: $k$ kelompok, $n_j$ observasi di kelompok $j$, $N = \sum n_j$, $\bar{y}_
 | SSW (within, SSE) | $\sum_j \sum_i (y_{ij} - \bar{y}_j)^2$ | Variasi data terhadap mean kelompoknya sendiri | $N - k$ |
 
 $$\text{SST} = \text{SSB} + \text{SSW} \qquad df_T = df_B + df_W$$
+
+- SST (Total Sum of Squares): jumlah kuadrat total, yaitu ukuran seluruh variasi data terhadap rata-rata keseluruhan (grand mean).
+- SSB (Sum of Squares Between): jumlah kuadrat antar kelompok, yaitu variasi yang disebabkan oleh perbedaan rata-rata antar kelompok.
+- SSW (Sum of Squares Within): jumlah kuadrat dalam kelompok, yaitu variasi data di dalam masing-masing kelompok terhadap rata-rata kelompoknya.
+
+Artinya: variasi total data berasal dari dua sumber, yaitu perbedaan antar kelompok dan perbedaan individu di dalam kelompok.
+
+- **dfT (Total Degrees of Freedom)** = derajat kebebasan total, dihitung dengan rumus $N - 1$.
+- **dfB (Between Degrees of Freedom)** = derajat kebebasan antar kelompok, dihitung dengan rumus $k - 1$.
+- **dfW (Within Degrees of Freedom)** = derajat kebebasan dalam kelompok, dihitung dengan rumus $N - k$.
+
+Keterangan:
+
+- $N$ = jumlah seluruh pengamatan.
+- $k$ = jumlah kelompok.
 
 ### Perhitungan Manual: Tiga Metode Belajar
 
@@ -206,6 +262,8 @@ kable(data.frame(
 ```
 
 ## Tabel ANOVA
+
+Tabel ANOVA adalah tabel yang digunakan untuk menyajikan hasil analisis varians dalam pengujian One-Way ANOVA. Tabel ini menunjukkan pembagian variasi data menjadi variasi antarkelompok dan variasi dalam kelompok, serta digunakan untuk menentukan apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih.
 
 ### Menyusun Tabel
 
@@ -319,9 +377,15 @@ oneway.test(skor ~ metode, data = metode, var.equal = TRUE)  # sama dengan aov()
 
 ## Besar Efek dan Uji Lanjut
 
+Besar efek digunakan untuk mengetahui seberapa besar pengaruh atau perbedaan antar kelompok, sedangkan uji lanjut digunakan untuk mengetahui kelompok mana yang memiliki perbedaan rata-rata secara signifikan.
+
 ### Eta Squared ($\eta^2$)
 
 $$\eta^2 = \frac{SSB}{SST}$$
+
+- $\eta^2$ = ukuran besar pengaruh (*effect size*).
+- $SSB$ (*Sum of Squares Between*) = jumlah kuadrat variasi antar kelompok.
+- $SST$ (*Total Sum of Squares*) = jumlah kuadrat variasi total.
 
 $\eta^2$ adalah proporsi variasi total yang dijelaskan oleh perbedaan kelompok. Pedoman kasar: sekitar 0,01 kecil, 0,06 sedang, 0,14 atau lebih besar.
 

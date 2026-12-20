@@ -6702,13 +6702,65 @@ Pendekatan 15 uji t ``menemukan'' perbedaan palsu jauh lebih sering dari
 \section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
+Uji F (F-test) untuk membandingkan dua varians adalah metode statistik
+yang digunakan untuk mengetahui apakah dua kelompok data memiliki
+varians (tingkat penyebaran data) yang sama atau berbeda secara
+signifikan.
+
+Uji F dilakukan dengan membandingkan varians dari dua populasi atau dua
+kelompok sampel. Tujuannya adalah mengetahui apakah kedua kelompok
+mempunyai tingkat keragaman data yang relatif sama.
+
+Uji F digunakan untuk:
+
+\begin{itemize}
+\tightlist
+\item
+  Mengetahui apakah dua kelompok data memiliki varians yang sama.
+\item
+  Membandingkan tingkat penyebaran atau keragaman antara dua kelompok.
+\item
+  Menguji homogenitas varians sebagai salah satu asumsi dalam analisis
+  statistik tertentu.
+\end{itemize}
+
 \subsection{Distribusi F}\label{distribusi-f}
+
+Distribusi F adalah distribusi probabilitas kontinu yang digunakan dalam
+statistika untuk membandingkan dua varians atau menguji apakah terdapat
+perbedaan yang signifikan antara varians dari dua kelompok data.
+
+Distribusi F sering digunakan dalam Uji F, analisis varians (ANOVA), dan
+pengujian homogenitas varians.
+
+Distribusi ini dikembangkan berdasarkan perbandingan dua varians sampel
+yang masing-masing berasal dari populasi berdistribusi normal.
 
 Jika dua sampel independen berasal dari populasi normal dengan varians
 sama, maka rasio varians sampelnya mengikuti distribusi F dengan dua
 derajat bebas:
 
 \[F = \frac{s_1^2}{s_2^2} \sim F(df_1 = n_1 - 1,\; df_2 = n_2 - 1)\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(F\) = nilai statistik Uji F.
+\item
+  \(S_1^2\) = varians sampel pertama.
+\item
+  \(S_2^2\) = varians sampel kedua.
+\item
+  \(n_1\) = jumlah data pada sampel pertama.
+\item
+  \(n_2\) = jumlah data pada sampel kedua.
+\item
+  \(df_1\) = derajat kebebasan pembilang.
+\item
+  \(df_2\) = derajat kebebasan penyebut.
+\item
+  \(\sim\) = mengikuti distribusi.
+\end{itemize}
 
 Sifat distribusi F: nilainya selalu positif, menjulur kanan, dan
 berpusat di sekitar 1 (rasio varians yang sama).
@@ -6811,7 +6863,23 @@ Peran terpenting distribusi F justru ada di ANOVA.
 
 \section{Logika One-Way ANOVA}\label{logika-one-way-anova}
 
+One-Way ANOVA (Analysis of Variance) adalah metode analisis statistik
+yang digunakan untuk mengetahui apakah terdapat perbedaan rata-rata yang
+signifikan antara tiga kelompok atau lebih berdasarkan satu faktor atau
+variabel bebas.
+
+Logika utama One-Way ANOVA adalah membandingkan variasi antar kelompok
+(between-group variation) dengan variasi di dalam kelompok (within-group
+variation).
+
 \subsection{Hipotesis}\label{hipotesis}
+
+Dalam One-Way ANOVA, hipotesis digunakan untuk menguji apakah terdapat
+perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih
+berdasarkan satu faktor atau variabel bebas.
+
+Terdapat dua jenis hipotesis, yaitu hipotesis nol (H₀) dan hipotesis
+alternatif (H₁).
 
 Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 
@@ -6823,6 +6891,12 @@ menunjukkan \emph{di mana}.
 
 \subsection{Antarkelompok vs Dalam
 Kelompok}\label{antarkelompok-vs-dalam-kelompok}
+
+Variasi antarkelompok adalah ukuran seberapa jauh rata-rata setiap
+kelompok berbeda dari rata-rata keseluruhan (grand mean).
+
+Variasi dalam kelompok adalah ukuran seberapa jauh setiap nilai individu
+menyimpang dari rata-rata kelompoknya masing-masing.
 
 Perhatikan dua skenario dengan mean kelompok yang sama persis:
 
@@ -6897,6 +6971,14 @@ melawan \(H_0\).
 
 \section{Dekomposisi Variasi}\label{dekomposisi-variasi}
 
+Dekomposisi variasi adalah proses memisahkan total variasi data menjadi
+dua bagian utama, yaitu variasi antarkelompok (Between-Group Variation)
+dan variasi dalam kelompok (Within-Group Variation).
+
+Dalam One-Way ANOVA, dekomposisi variasi digunakan untuk mengetahui
+sumber perbedaan data dan menentukan apakah rata-rata beberapa kelompok
+berbeda secara signifikan.
+
 \subsection{Rumus}\label{rumus}
 
 Notasi: \(k\) kelompok, \(n_j\) observasi di kelompok \(j\),
@@ -6933,6 +7015,46 @@ data terhadap mean kelompoknya sendiri & \(N - k\) \\
 }
 
 \[\text{SST} = \text{SSB} + \text{SSW} \qquad df_T = df_B + df_W\]
+
+\begin{itemize}
+\tightlist
+\item
+  SST (Total Sum of Squares): jumlah kuadrat total, yaitu ukuran seluruh
+  variasi data terhadap rata-rata keseluruhan (grand mean).
+\item
+  SSB (Sum of Squares Between): jumlah kuadrat antar kelompok, yaitu
+  variasi yang disebabkan oleh perbedaan rata-rata antar kelompok.
+\item
+  SSW (Sum of Squares Within): jumlah kuadrat dalam kelompok, yaitu
+  variasi data di dalam masing-masing kelompok terhadap rata-rata
+  kelompoknya.
+\end{itemize}
+
+Artinya: variasi total data berasal dari dua sumber, yaitu perbedaan
+antar kelompok dan perbedaan individu di dalam kelompok.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{dfT (Total Degrees of Freedom)} = derajat kebebasan total,
+  dihitung dengan rumus \(N - 1\).
+\item
+  \textbf{dfB (Between Degrees of Freedom)} = derajat kebebasan antar
+  kelompok, dihitung dengan rumus \(k - 1\).
+\item
+  \textbf{dfW (Within Degrees of Freedom)} = derajat kebebasan dalam
+  kelompok, dihitung dengan rumus \(N - k\).
+\end{itemize}
+
+Keterangan:
+
+\begin{itemize}
+\tightlist
+\item
+  \(N\) = jumlah seluruh pengamatan.
+\item
+  \(k\) = jumlah kelompok.
+\end{itemize}
 
 \subsection{Perhitungan Manual: Tiga Metode
 Belajar}\label{perhitungan-manual-tiga-metode-belajar}
@@ -7020,6 +7142,12 @@ Proyek & 5 & 83 & 6.67 & 222.22 & 50 \\
 \end{longtable}
 
 \section{Tabel ANOVA}\label{tabel-anova}
+
+Tabel ANOVA adalah tabel yang digunakan untuk menyajikan hasil analisis
+varians dalam pengujian One-Way ANOVA. Tabel ini menunjukkan pembagian
+variasi data menjadi variasi antarkelompok dan variasi dalam kelompok,
+serta digunakan untuk menentukan apakah terdapat perbedaan rata-rata
+yang signifikan antara tiga kelompok atau lebih.
 
 \subsection{Menyusun Tabel}\label{menyusun-tabel}
 
@@ -7293,10 +7421,26 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022
 
 \section{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
 
+Besar efek digunakan untuk mengetahui seberapa besar pengaruh atau
+perbedaan antar kelompok, sedangkan uji lanjut digunakan untuk
+mengetahui kelompok mana yang memiliki perbedaan rata-rata secara
+signifikan.
+
 \subsection{\texorpdfstring{Eta Squared
 (\(\eta^2\))}{Eta Squared (\textbackslash eta\^{}2)}}\label{eta-squared-eta2}
 
 \[\eta^2 = \frac{SSB}{SST}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(\eta^2\) = ukuran besar pengaruh (\emph{effect size}).
+\item
+  \(SSB\) (\emph{Sum of Squares Between}) = jumlah kuadrat variasi antar
+  kelompok.
+\item
+  \(SST\) (\emph{Total Sum of Squares}) = jumlah kuadrat variasi total.
+\end{itemize}
 
 \(\eta^2\) adalah proporsi variasi total yang dijelaskan oleh perbedaan
 kelompok. Pedoman kasar: sekitar 0,01 kecil, 0,06 sedang, 0,14 atau
@@ -8103,6 +8247,12 @@ pemahaman dengan merujuk pada:
 
 \section{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
 
+Desain faktorial adalah rancangan penelitian yang melibatkan dua faktor
+atau lebih untuk mengetahui pengaruh masing-masing faktor serta pengaruh
+interaksi antar faktor terhadap suatu variabel respons.
+
+Desain ini biasanya digunakan dalam ANOVA dua arah (Two-Way ANOVA).
+
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3103}}
@@ -8222,6 +8372,13 @@ Gambar & TikTok & 1 & 2.26 \\
 \section{Efek Utama dan Efek
 Interaksi}\label{efek-utama-dan-efek-interaksi}
 
+Efek utama adalah pengaruh masing-masing faktor secara terpisah terhadap
+variabel respons, dengan memperhitungkan atau merata-ratakan level
+faktor lainnya.
+
+Efek interaksi adalah kondisi ketika pengaruh suatu faktor terhadap
+variabel respons bergantung pada tingkat atau level faktor lainnya.
+
 \subsection{Tabel Mean Sel dan Mean
 Marginal}\label{tabel-mean-sel-dan-mean-marginal}
 
@@ -8307,6 +8464,10 @@ Selisih yang berubah-ubah antartaraf faktor lain inilah tanda
 
 \subsection{Plot Interaksi}\label{plot-interaksi}
 
+Plot interaksi adalah grafik yang digunakan dalam desain faktorial atau
+ANOVA dua arah untuk melihat apakah terdapat interaksi antara dua faktor
+terhadap variabel respons.
+
 Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor
 A, di sepanjang taraf faktor B.
 
@@ -8377,9 +8538,35 @@ berpengaruh, hanya arahnya berbalik menurut taraf B. Inilah alasan
 \section{Model dan Dekomposisi
 Variasi}\label{model-dan-dekomposisi-variasi}
 
+Dalam desain faktorial, model dan dekomposisi variasi digunakan untuk
+menjelaskan bagaimana beberapa faktor memengaruhi variabel respons serta
+bagaimana variasi total data dibagi menjadi beberapa sumber variasi.
+
 \subsection{Model Two-Way ANOVA}\label{model-two-way-anova}
 
+Two-Way ANOVA adalah metode analisis statistik yang digunakan untuk
+mengetahui pengaruh dua faktor independen terhadap satu variabel respons
+secara bersamaan, serta menguji apakah terdapat interaksi antara kedua
+faktor tersebut.
+
 \[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]
+
+\begin{itemize}
+\tightlist
+\item
+  \(Y_{ijk}\) = nilai pengamatan pada faktor A level ke-\(i\), faktor B
+  level ke-\(j\), dan ulangan ke-\(k\).
+\item
+  \(\mu\) = rata-rata keseluruhan (\emph{grand mean}).
+\item
+  \(\alpha_i\) = efek utama faktor A.
+\item
+  \(\beta_j\) = efek utama faktor B.
+\item
+  \((\alpha\beta)_{ij}\) = efek interaksi antara faktor A dan faktor B.
+\item
+  \(\varepsilon_{ijk}\) = kesalahan atau galat pengamatan.
+\end{itemize}
 
 dengan \(\alpha_i\) = efek taraf ke-\(i\) faktor A, \(\beta_j\) = efek
 taraf ke-\(j\) faktor B, \((\alpha\beta)_{ij}\) = efek interaksi, dan
@@ -8456,6 +8643,14 @@ diprediksi oleh efek utama saja
 (\(\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}\)).
 
 \section{Tabel Two-Way ANOVA}\label{tabel-two-way-anova}
+
+Tabel Two-Way ANOVA adalah tabel yang digunakan untuk menyajikan hasil
+analisis pengaruh dua faktor terhadap satu variabel respons, termasuk
+pengaruh interaksi antara kedua faktor tersebut.
+
+Tabel ini terdiri atas sumber variasi, jumlah kuadrat (SS), derajat
+kebebasan (df), kuadrat tengah (MS), nilai F, dan nilai signifikansi
+(p-value).
 
 \subsection{Perhitungan Manual}\label{perhitungan-manual}
 
@@ -8589,6 +8784,18 @@ sebuah efek, dari variasi efek itu ditambah galat.
 
 \[\eta_p^2 = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}\]
 
+\begin{itemize}
+\tightlist
+\item
+  \(\eta_p^2\) = \emph{Partial Eta-Squared} (ukuran besar pengaruh
+  parsial).
+\item
+  \(SS_{\text{efek}}\) = jumlah kuadrat dari efek yang sedang diuji,
+  misalnya faktor A, faktor B, atau interaksi A × B.
+\item
+  \(SS_E\) = jumlah kuadrat galat (\emph{Error Sum of Squares}).
+\end{itemize}
+
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{round}\NormalTok{(}\FunctionTok{setNames}\NormalTok{(SS[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ (SS[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ SSE), }\FunctionTok{c}\NormalTok{(}\StringTok{"Format"}\NormalTok{, }\StringTok{"Platform"}\NormalTok{, }\StringTok{"Interaksi"}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
@@ -8602,6 +8809,11 @@ sebuah efek, dari variasi efek itu ditambah galat.
 
 \section{Menafsirkan Hasil Two-Way
 ANOVA}\label{menafsirkan-hasil-two-way-anova}
+
+Menafsirkan hasil Two-Way ANOVA adalah proses memahami hasil pengujian
+statistik untuk mengetahui apakah faktor A, faktor B, dan interaksi
+antara kedua faktor tersebut berpengaruh secara signifikan terhadap
+variabel respons.
 
 \subsection{Urutan Menafsirkan}\label{urutan-menafsirkan}
 
@@ -8785,6 +8997,12 @@ di platform tersebut.
 
 \section{Asumsi dan Data Tidak
 Seimbang}\label{asumsi-dan-data-tidak-seimbang}
+
+Dalam Two-Way ANOVA, terdapat beberapa asumsi statistik yang harus
+diperhatikan agar hasil analisis dapat diinterpretasikan dengan tepat.
+Selain itu, peneliti perlu memahami kondisi data tidak seimbang
+(unbalanced data), yaitu ketika jumlah pengamatan pada setiap kombinasi
+perlakuan tidak sama.
 
 \subsection{Asumsi}\label{asumsi}
 
@@ -9312,7 +9530,7 @@ transformasi akar kuadrat atau log.
 \subsubsection{Tugas 5: Tukey HSD untuk tegangan di setiap jenis
 wol}\label{tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol}
 
-```wck id=``w8k3pa'' \#\textbar{} label: tugas5-tukey-wb
+```dob id=``w8k3pa'' \#\textbar{} label: tugas5-tukey-wb
 
 \bookmarksetup{startatroot}
 

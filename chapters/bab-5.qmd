@@ -2,6 +2,10 @@
 
 ## Konsep Desain Faktorial
 
+Desain faktorial adalah rancangan penelitian yang melibatkan dua faktor atau lebih untuk mengetahui pengaruh masing-masing faktor serta pengaruh interaksi antar faktor terhadap suatu variabel respons.
+
+Desain ini biasanya digunakan dalam ANOVA dua arah (Two-Way ANOVA).
+
 | Istilah | Arti | Contoh iklan |
 |:--------|:-----|:-------------|
 | Variabel dependen | Variabel numerik yang diukur | *Click-through rate* (CTR, %) |
@@ -71,6 +75,10 @@ table(iklan$format, iklan$platform)   # desain seimbang: 5 per sel
 
 ## Efek Utama dan Efek Interaksi
 
+Efek utama adalah pengaruh masing-masing faktor secara terpisah terhadap variabel respons, dengan memperhitungkan atau merata-ratakan level faktor lainnya.
+
+Efek interaksi adalah kondisi ketika pengaruh suatu faktor terhadap variabel respons bergantung pada tingkat atau level faktor lainnya.
+
 ### Tabel Mean Sel dan Mean Marginal
 
 ```{r}
@@ -121,6 +129,8 @@ Keunggulan video jauh lebih besar di TikTok daripada di Instagram. Selisih yang 
 
 ### Plot Interaksi
 
+Plot interaksi adalah grafik yang digunakan dalam desain faktorial atau ANOVA dua arah untuk melihat apakah terdapat interaksi antara dua faktor terhadap variabel respons.
+
 Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor A, di sepanjang taraf faktor B.
 
 ```{r}
@@ -162,9 +172,20 @@ Pada pola **bersilangan**, rata-rata marginal A1 dan A2 **sama persis** – efek
 
 ## Model dan Dekomposisi Variasi
 
+Dalam desain faktorial, model dan dekomposisi variasi digunakan untuk menjelaskan bagaimana beberapa faktor memengaruhi variabel respons serta bagaimana variasi total data dibagi menjadi beberapa sumber variasi.
+
 ### Model Two-Way ANOVA
 
+Two-Way ANOVA adalah metode analisis statistik yang digunakan untuk mengetahui pengaruh dua faktor independen terhadap satu variabel respons secara bersamaan, serta menguji apakah terdapat interaksi antara kedua faktor tersebut.
+
 $$y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$$
+
+- $Y_{ijk}$ = nilai pengamatan pada faktor A level ke-$i$, faktor B level ke-$j$, dan ulangan ke-$k$.
+- $\mu$ = rata-rata keseluruhan (*grand mean*).
+- $\alpha_i$ = efek utama faktor A.
+- $\beta_j$ = efek utama faktor B.
+- $(\alpha\beta)_{ij}$ = efek interaksi antara faktor A dan faktor B.
+- $\varepsilon_{ijk}$ = kesalahan atau galat pengamatan.
 
 dengan $\alpha_i$ = efek taraf ke-$i$ faktor A, $\beta_j$ = efek taraf ke-$j$ faktor B, $(\alpha\beta)_{ij}$ = efek interaksi, dan $\varepsilon_{ijk}$ = galat acak.
 
@@ -191,6 +212,10 @@ Notasi: $\bar{y}$ = grand mean; $\bar{y}_{i\cdot}$ = mean taraf $i$ faktor A; $\
 Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang diprediksi oleh efek utama saja ($\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}$).
 
 ## Tabel Two-Way ANOVA
+
+Tabel Two-Way ANOVA adalah tabel yang digunakan untuk menyajikan hasil analisis pengaruh dua faktor terhadap satu variabel respons, termasuk pengaruh interaksi antara kedua faktor tersebut.
+
+Tabel ini terdiri atas sumber variasi, jumlah kuadrat (SS), derajat kebebasan (df), kuadrat tengah (MS), nilai F, dan nilai signifikansi (p-value).
 
 ### Perhitungan Manual
 
@@ -284,12 +309,18 @@ Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah **par
 
 $$\eta_p^2 = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}$$
 
+- $\eta_p^2$ = *Partial Eta-Squared* (ukuran besar pengaruh parsial).
+- $SS_{\text{efek}}$ = jumlah kuadrat dari efek yang sedang diuji, misalnya faktor A, faktor B, atau interaksi A × B.
+- $SS_E$ = jumlah kuadrat galat (*Error Sum of Squares*).
+
 ```{r}
 #| label: partial-eta-iklan
 round(setNames(SS[1:3] / (SS[1:3] + SSE), c("Format", "Platform", "Interaksi")), 3)
 ```
 
 ## Menafsirkan Hasil Two-Way ANOVA
+
+Menafsirkan hasil Two-Way ANOVA adalah proses memahami hasil pengujian statistik untuk mengetahui apakah faktor A, faktor B, dan interaksi antara kedua faktor tersebut berpengaruh secara signifikan terhadap variabel respons.
 
 ### Urutan Menafsirkan
 
@@ -403,6 +434,8 @@ knitr::kable(
 **Kesimpulan untuk tim pemasaran:** kombinasi **Video–TikTok** menghasilkan CTR tertinggi dan berbeda signifikan dari kombinasi lainnya. Di Instagram, format gambar dan video tidak jauh berbeda, sehingga produksi video yang lebih mahal mungkin tidak sepadan di platform tersebut.
 
 ## Asumsi dan Data Tidak Seimbang
+
+Dalam Two-Way ANOVA, terdapat beberapa asumsi statistik yang harus diperhatikan agar hasil analisis dapat diinterpretasikan dengan tepat. Selain itu, peneliti perlu memahami kondisi data tidak seimbang (unbalanced data), yaitu ketika jumlah pengamatan pada setiap kombinasi perlakuan tidak sama.
 
 ### Asumsi
 

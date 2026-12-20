@@ -403,10 +403,31 @@ window.Quarto = {
 </section>
 <section id="uji-f-membandingkan-dua-varians" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">4.2</span> Uji F: Membandingkan Dua Varians</h2>
+<p>Uji F (F-test) untuk membandingkan dua varians adalah metode statistik yang digunakan untuk mengetahui apakah dua kelompok data memiliki varians (tingkat penyebaran data) yang sama atau berbeda secara signifikan.</p>
+<p>Uji F dilakukan dengan membandingkan varians dari dua populasi atau dua kelompok sampel. Tujuannya adalah mengetahui apakah kedua kelompok mempunyai tingkat keragaman data yang relatif sama.</p>
+<p>Uji F digunakan untuk:</p>
+<ul>
+<li>Mengetahui apakah dua kelompok data memiliki varians yang sama.</li>
+<li>Membandingkan tingkat penyebaran atau keragaman antara dua kelompok.</li>
+<li>Menguji homogenitas varians sebagai salah satu asumsi dalam analisis statistik tertentu.</li>
+</ul>
 <section id="distribusi-f" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">4.2.1</span> Distribusi F</h3>
+<p>Distribusi F adalah distribusi probabilitas kontinu yang digunakan dalam statistika untuk membandingkan dua varians atau menguji apakah terdapat perbedaan yang signifikan antara varians dari dua kelompok data.</p>
+<p>Distribusi F sering digunakan dalam Uji F, analisis varians (ANOVA), dan pengujian homogenitas varians.</p>
+<p>Distribusi ini dikembangkan berdasarkan perbandingan dua varians sampel yang masing-masing berasal dari populasi berdistribusi normal.</p>
 <p>Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti distribusi F dengan dua derajat bebas:</p>
 <p><span class="math display">\[F = \frac{s_1^2}{s_2^2} \sim F(df_1 = n_1 - 1,\; df_2 = n_2 - 1)\]</span></p>
+<ul>
+<li><span class="math inline">\(F\)</span> = nilai statistik Uji F.</li>
+<li><span class="math inline">\(S_1^2\)</span> = varians sampel pertama.</li>
+<li><span class="math inline">\(S_2^2\)</span> = varians sampel kedua.</li>
+<li><span class="math inline">\(n_1\)</span> = jumlah data pada sampel pertama.</li>
+<li><span class="math inline">\(n_2\)</span> = jumlah data pada sampel kedua.</li>
+<li><span class="math inline">\(df_1\)</span> = derajat kebebasan pembilang.</li>
+<li><span class="math inline">\(df_2\)</span> = derajat kebebasan penyebut.</li>
+<li><span class="math inline">\(\sim\)</span> = mengikuti distribusi.</li>
+</ul>
 <p>Sifat distribusi F: nilainya selalu positif, menjulur kanan, dan berpusat di sekitar 1 (rasio varians yang sama).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">2</span>, <span class="dv">20</span>), <span class="dv">0</span>, <span class="dv">5</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
@@ -488,14 +509,20 @@ Peringatan
 </section>
 <section id="logika-one-way-anova" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">4.3</span> Logika One-Way ANOVA</h2>
+<p>One-Way ANOVA (Analysis of Variance) adalah metode analisis statistik yang digunakan untuk mengetahui apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih berdasarkan satu faktor atau variabel bebas.</p>
+<p>Logika utama One-Way ANOVA adalah membandingkan variasi antar kelompok (between-group variation) dengan variasi di dalam kelompok (within-group variation).</p>
 <section id="hipotesis" class="level3" data-number="4.3.1">
 <h3 data-number="4.3.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">4.3.1</span> Hipotesis</h3>
+<p>Dalam One-Way ANOVA, hipotesis digunakan untuk menguji apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih berdasarkan satu faktor atau variabel bebas.</p>
+<p>Terdapat dua jenis hipotesis, yaitu hipotesis nol (H₀) dan hipotesis alternatif (H₁).</p>
 <p>Untuk <span class="math inline">\(k\)</span> kelompok (satu faktor dengan <span class="math inline">\(k\)</span> taraf):</p>
 <p><span class="math display">\[H_0: \mu_1 = \mu_2 = \cdots = \mu_k \qquad H_1: \text{setidaknya satu } \mu_j \text{ berbeda}\]</span></p>
 <p><span class="math inline">\(H_1\)</span> bukan “semua mean berbeda”. Menolak <span class="math inline">\(H_0\)</span> hanya berarti ada perbedaan di suatu tempat; uji lanjut (post-hoc) diperlukan untuk menunjukkan <em>di mana</em>.</p>
 </section>
 <section id="antarkelompok-vs-dalam-kelompok" class="level3" data-number="4.3.2">
 <h3 data-number="4.3.2" class="anchored" data-anchor-id="antarkelompok-vs-dalam-kelompok"><span class="header-section-number">4.3.2</span> Antarkelompok vs Dalam Kelompok</h3>
+<p>Variasi antarkelompok adalah ukuran seberapa jauh rata-rata setiap kelompok berbeda dari rata-rata keseluruhan (grand mean).</p>
+<p>Variasi dalam kelompok adalah ukuran seberapa jauh setiap nilai individu menyimpang dari rata-rata kelompoknya masing-masing.</p>
 <p>Perhatikan dua skenario dengan mean kelompok yang sama persis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1203</span>)</span>
@@ -549,6 +576,8 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </section>
 <section id="dekomposisi-variasi" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="dekomposisi-variasi"><span class="header-section-number">4.4</span> Dekomposisi Variasi</h2>
+<p>Dekomposisi variasi adalah proses memisahkan total variasi data menjadi dua bagian utama, yaitu variasi antarkelompok (Between-Group Variation) dan variasi dalam kelompok (Within-Group Variation).</p>
+<p>Dalam One-Way ANOVA, dekomposisi variasi digunakan untuk mengetahui sumber perbedaan data dan menentukan apakah rata-rata beberapa kelompok berbeda secara signifikan.</p>
 <section id="rumus" class="level3" data-number="4.4.1">
 <h3 data-number="4.4.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">4.4.1</span> Rumus</h3>
 <p>Notasi: <span class="math inline">\(k\)</span> kelompok, <span class="math inline">\(n_j\)</span> observasi di kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(N = \sum n_j\)</span>, <span class="math inline">\(\bar{y}_j\)</span> = mean kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(\bar{y}\)</span> = mean keseluruhan (<em>grand mean</em>).</p>
@@ -589,6 +618,22 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </tbody>
 </table>
 <p><span class="math display">\[\text{SST} = \text{SSB} + \text{SSW} \qquad df_T = df_B + df_W\]</span></p>
+<ul>
+<li>SST (Total Sum of Squares): jumlah kuadrat total, yaitu ukuran seluruh variasi data terhadap rata-rata keseluruhan (grand mean).</li>
+<li>SSB (Sum of Squares Between): jumlah kuadrat antar kelompok, yaitu variasi yang disebabkan oleh perbedaan rata-rata antar kelompok.</li>
+<li>SSW (Sum of Squares Within): jumlah kuadrat dalam kelompok, yaitu variasi data di dalam masing-masing kelompok terhadap rata-rata kelompoknya.</li>
+</ul>
+<p>Artinya: variasi total data berasal dari dua sumber, yaitu perbedaan antar kelompok dan perbedaan individu di dalam kelompok.</p>
+<ul>
+<li><strong>dfT (Total Degrees of Freedom)</strong> = derajat kebebasan total, dihitung dengan rumus <span class="math inline">\(N - 1\)</span>.</li>
+<li><strong>dfB (Between Degrees of Freedom)</strong> = derajat kebebasan antar kelompok, dihitung dengan rumus <span class="math inline">\(k - 1\)</span>.</li>
+<li><strong>dfW (Within Degrees of Freedom)</strong> = derajat kebebasan dalam kelompok, dihitung dengan rumus <span class="math inline">\(N - k\)</span>.</li>
+</ul>
+<p>Keterangan:</p>
+<ul>
+<li><span class="math inline">\(N\)</span> = jumlah seluruh pengamatan.</li>
+<li><span class="math inline">\(k\)</span> = jumlah kelompok.</li>
+</ul>
 </section>
 <section id="perhitungan-manual-tiga-metode-belajar" class="level3" data-number="4.4.2">
 <h3 data-number="4.4.2" class="anchored" data-anchor-id="perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">4.4.2</span> Perhitungan Manual: Tiga Metode Belajar</h3>
@@ -704,6 +749,7 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </section>
 <section id="tabel-anova" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="tabel-anova"><span class="header-section-number">4.5</span> Tabel ANOVA</h2>
+<p>Tabel ANOVA adalah tabel yang digunakan untuk menyajikan hasil analisis varians dalam pengujian One-Way ANOVA. Tabel ini menunjukkan pembagian variasi data menjadi variasi antarkelompok dan variasi dalam kelompok, serta digunakan untuk menentukan apakah terdapat perbedaan rata-rata yang signifikan antara tiga kelompok atau lebih.</p>
 <section id="menyusun-tabel" class="level3" data-number="4.5.1">
 <h3 data-number="4.5.1" class="anchored" data-anchor-id="menyusun-tabel"><span class="header-section-number">4.5.1</span> Menyusun Tabel</h3>
 <table class="caption-top table">
@@ -972,9 +1018,15 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 </section>
 <section id="besar-efek-dan-uji-lanjut" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="besar-efek-dan-uji-lanjut"><span class="header-section-number">4.7</span> Besar Efek dan Uji Lanjut</h2>
+<p>Besar efek digunakan untuk mengetahui seberapa besar pengaruh atau perbedaan antar kelompok, sedangkan uji lanjut digunakan untuk mengetahui kelompok mana yang memiliki perbedaan rata-rata secara signifikan.</p>
 <section id="eta-squared-eta2" class="level3" data-number="4.7.1">
 <h3 data-number="4.7.1" class="anchored" data-anchor-id="eta-squared-eta2"><span class="header-section-number">4.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</h3>
 <p><span class="math display">\[\eta^2 = \frac{SSB}{SST}\]</span></p>
+<ul>
+<li><span class="math inline">\(\eta^2\)</span> = ukuran besar pengaruh (<em>effect size</em>).</li>
+<li><span class="math inline">\(SSB\)</span> (<em>Sum of Squares Between</em>) = jumlah kuadrat variasi antar kelompok.</li>
+<li><span class="math inline">\(SST\)</span> (<em>Total Sum of Squares</em>) = jumlah kuadrat variasi total.</li>
+</ul>
 <p><span class="math inline">\(\eta^2\)</span> adalah proporsi variasi total yang dijelaskan oleh perbedaan kelompok. Pedoman kasar: sekitar 0,01 kecil, 0,06 sedang, 0,14 atau lebih besar.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(SSB <span class="sc">/</span> SST, <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
