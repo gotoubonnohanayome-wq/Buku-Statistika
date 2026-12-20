@@ -140,6 +140,13 @@ $$H_0: \mu_1 = \mu_2 = \cdots = \mu_k \qquad H_1: \text{setidaknya satu } \mu_j 
 
 $H_1$ bukan "semua mean berbeda". Menolak $H_0$ hanya berarti ada perbedaan di suatu tempat; uji lanjut (post-hoc) diperlukan untuk menunjukkan *di mana*.
 
+| Simbol | Keterangan |
+|:---:|---|
+| $H_0$ | Hipotesis nol |
+| $H_1$ | Hipotesis alternatif |
+| $\mu_j$ | Rata-rata populasi kelompok ke-$j$ |
+| $k$ | Jumlah kelompok |
+
 ### Antarkelompok vs Dalam Kelompok
 
 Variasi antarkelompok adalah ukuran seberapa jauh rata-rata setiap kelompok berbeda dari rata-rata keseluruhan (grand mean).

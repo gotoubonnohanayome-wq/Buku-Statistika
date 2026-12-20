@@ -730,47 +730,9 @@ round(max(tapply(warpbreaks$breaks, list(warpbreaks$wool, warpbreaks$tension), s
 
 #### Tugas 5: Tukey HSD untuk tegangan di setiap jenis wol
 
-```{r} id="w8k3pa"
-#| label: tugas5-tukey-wb
-
-# Memastikan variabel berbentuk faktor
-warpbreaks$wool <- factor(warpbreaks$wool)
-warpbreaks$tension <- factor(warpbreaks$tension)
-
-# Membuat model ANOVA dua arah dengan interaksi
-model_wb <- aov(
-  breaks ~ wool * tension,
-  data = warpbreaks
-)
-
-# Melakukan uji lanjut Tukey HSD
-tk_wb <- TukeyHSD(
-  model_wb,
-  which = "wool:tension"
-)
-
-# Mengambil perbandingan tegangan dalam setiap jenis wol
-pasangan_wb <- c(
-  "A:M-A:L",
-  "A:H-A:L",
-  "A:H-A:M",
-  "B:M-B:L",
-  "B:H-B:L",
-  "B:H-B:M"
-)
-
-# Mengambil hasil perbandingan
-hasil_tukey_wb <- tk_wb$`wool:tension`[
-  pasangan_wb,
-  ,
-  drop = FALSE
-]
-
-# Menampilkan tabel
-knitr::kable(
-  round(hasil_tukey_wb, 4),
-  caption = "Tukey HSD: Perbandingan Tegangan di Dalam Tiap Jenis Wol"
-)
+```{r} 
+tk_wb <- TukeyHSD(model_wb, which = "wool:tension")
+round(tk_wb$`wool:tension`[c("A:M-A:L", "A:H-A:L", "A:H-A:M", "B:M-B:L", "B:H-B:L", "B:H-B:M"), ], 4)
 ```
 
 **Jawaban:** untuk wol A, menaikkan tegangan dari rendah ke sedang atau tinggi menurunkan benang putus secara signifikan. Untuk wol B, tidak ada perbedaan antartegangan yang signifikan (semua *p adj* $> 0{,}05$), meskipun tegangan tinggi cenderung paling sedikit putus. Efek tegangan bergantung pada jenis wol – inilah interaksi.
@@ -778,7 +740,6 @@ knitr::kable(
 #### Tugas 6 (Tantangan): Ulangi dengan transformasi log
 
 ```{r}
-#| label: tugas6-log
 summary(aov(log(breaks) ~ wool * tension, data = warpbreaks))
 ```
 

@@ -6889,6 +6889,21 @@ Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 perbedaan di suatu tempat; uji lanjut (post-hoc) diperlukan untuk
 menunjukkan \emph{di mana}.
 
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cl@{}}
+\toprule\noalign{}
+Simbol & Keterangan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(H_0\) & Hipotesis nol \\
+\(H_1\) & Hipotesis alternatif \\
+\(\mu_j\) & Rata-rata populasi kelompok ke-\(j\) \\
+\(k\) & Jumlah kelompok \\
+\end{longtable}
+}
+
 \subsection{Antarkelompok vs Dalam
 Kelompok}\label{antarkelompok-vs-dalam-kelompok}
 
@@ -9530,66 +9545,37 @@ transformasi akar kuadrat atau log.
 \subsubsection{Tugas 5: Tukey HSD untuk tegangan di setiap jenis
 wol}\label{tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol}
 
-```dob id=``w8k3pa'' \#\textbar{} label: tugas5-tukey-wb
-
-\bookmarksetup{startatroot}
-
-\chapter{Memastikan variabel berbentuk
-faktor}\label{memastikan-variabel-berbentuk-faktor}
-
-warpbreaks\(wool <- factor(warpbreaks\)wool)
-warpbreaks\(tension <- factor(warpbreaks\)tension)
-
-\bookmarksetup{startatroot}
-
-\chapter{Membuat model ANOVA dua arah dengan
-interaksi}\label{membuat-model-anova-dua-arah-dengan-interaksi}
-
-model\_wb \textless- aov( breaks \textasciitilde{} wool * tension, data
-= warpbreaks )
-
-\bookmarksetup{startatroot}
-
-\chapter{Melakukan uji lanjut Tukey
-HSD}\label{melakukan-uji-lanjut-tukey-hsd}
-
-tk\_wb \textless- TukeyHSD( model\_wb, which = ``wool:tension'' )
-
-\bookmarksetup{startatroot}
-
-\chapter{Mengambil perbandingan tegangan dalam setiap jenis
-wol}\label{mengambil-perbandingan-tegangan-dalam-setiap-jenis-wol}
-
-pasangan\_wb \textless- c( ``A:M-A:L'', ``A:H-A:L'', ``A:H-A:M'',
-``B:M-B:L'', ``B:H-B:L'', ``B:H-B:M'' )
-
-\bookmarksetup{startatroot}
-
-\chapter{Mengambil hasil
-perbandingan}\label{mengambil-hasil-perbandingan}
-
-hasil\_tukey\_wb \textless- tk\_wb\$\texttt{wool:tension}{[}
-pasangan\_wb, , drop = FALSE{]}
-
-\bookmarksetup{startatroot}
-
-\chapter{Menampilkan tabel}\label{menampilkan-tabel}
-
-knitr::kable( round(hasil\_tukey\_wb, 4), caption = ``Tukey HSD:
-Perbandingan Tegangan di Dalam Tiap Jenis Wol'' )
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tk\_wb }\OtherTok{\textless{}{-}} \FunctionTok{TukeyHSD}\NormalTok{(model\_wb, }\AttributeTok{which =} \StringTok{"wool:tension"}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(tk\_wb}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{wool:tension}\StringTok{\textasciigrave{}}\NormalTok{[}\FunctionTok{c}\NormalTok{(}\StringTok{"A:M{-}A:L"}\NormalTok{, }\StringTok{"A:H{-}A:L"}\NormalTok{, }\StringTok{"A:H{-}A:M"}\NormalTok{, }\StringTok{"B:M{-}B:L"}\NormalTok{, }\StringTok{"B:H{-}B:L"}\NormalTok{, }\StringTok{"B:H{-}B:M"}\NormalTok{), ], }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
 
 \begin{verbatim}
-
-**Jawaban:** untuk wol A, menaikkan tegangan dari rendah ke sedang atau tinggi menurunkan benang putus secara signifikan. Untuk wol B, tidak ada perbedaan antartegangan yang signifikan (semua *p adj* $> 0{,}05$), meskipun tegangan tinggi cenderung paling sedikit putus. Efek tegangan bergantung pada jenis wol – inilah interaksi.
-
-#### Tugas 6 (Tantangan): Ulangi dengan transformasi log
-
-
-::: {.cell}
-
-```{.r .cell-code}
-summary(aov(log(breaks) ~ wool * tension, data = warpbreaks))
+            diff      lwr     upr  p adj
+A:M-A:L -20.5556 -35.8619 -5.2492 0.0030
+A:H-A:L -20.0000 -35.3063 -4.6937 0.0041
+A:H-A:M   0.5556 -14.7508 15.8619 1.0000
+B:M-B:L   0.5556 -14.7508 15.8619 1.0000
+B:H-B:L  -9.4444 -24.7508  5.8619 0.4561
+B:H-B:M -10.0000 -25.3063  5.3063 0.3919
 \end{verbatim}
+
+\textbf{Jawaban:} untuk wol A, menaikkan tegangan dari rendah ke sedang
+atau tinggi menurunkan benang putus secara signifikan. Untuk wol B,
+tidak ada perbedaan antartegangan yang signifikan (semua \emph{p adj}
+\(> 0{,}05\)), meskipun tegangan tinggi cenderung paling sedikit putus.
+Efek tegangan bergantung pada jenis wol -- inilah interaksi.
+
+\subsubsection{Tugas 6 (Tantangan): Ulangi dengan transformasi
+log}\label{tugas-6-tantangan-ulangi-dengan-transformasi-log}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(}\FunctionTok{aov}\NormalTok{(}\FunctionTok{log}\NormalTok{(breaks) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ wool }\SpecialCharTok{*}\NormalTok{ tension, }\AttributeTok{data =}\NormalTok{ warpbreaks))}
+\end{Highlighting}
+\end{Shaded}
 
 \begin{verbatim}
              Df Sum Sq Mean Sq F value  Pr(>F)   
@@ -9600,8 +9586,6 @@ Residuals    48  6.714  0.1399
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 \end{verbatim}
-
-:::
 
 \textbf{Jawaban:} efek tegangan tetap sangat signifikan dan interaksi
 wol × tegangan tetap signifikan pada taraf 5\% (walaupun p-value-nya
