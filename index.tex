@@ -6620,91 +6620,10 @@ Sciences (2nd ed.). Lawrence Erlbaum.
 
 \bookmarksetup{startatroot}
 
-\chapter{Pendahuluan}\label{pendahuluan}
+\chapter{Practicum 12: Uji F dan One-Way
+ANOVA}\label{practicum-12-uji-f-dan-one-way-anova}
 
-\textbf{Program Studi:} Data Science\\
-\textbf{Konteks Sesi:} Pertemuan 12 -- Uji F dan One-Way ANOVA
-
-Pada Pertemuan 7 kita melihat bahwa berat anak ayam (\texttt{chickwts})
-tampak berbeda-beda menurut enam jenis pakan. Bagaimana mengujinya
-secara formal? Uji t hanya membandingkan dua kelompok. Membandingkan
-enam kelompok berpasangan-pasangan membutuhkan \(\binom{6}{2} = 15\) uji
-t -- dan dari Pertemuan 10 kita tahu bahwa 15 uji dengan
-\(\alpha = 0{,}05\) membuat peluang setidaknya satu kesalahan Tipe I
-melonjak ke sekitar 54\%.
-
-\textbf{Analysis of Variance (ANOVA)} menyelesaikan masalah ini dengan
-satu uji: apakah setidaknya satu mean kelompok berbeda dari yang lain?
-Uniknya, ANOVA menjawab pertanyaan tentang mean dengan cara
-membandingkan \emph{varians} -- melalui statistik F. Karena itu,
-pertemuan ini dimulai dengan uji F untuk membandingkan dua varians, lalu
-berlanjut ke One-Way ANOVA dan uji lanjut (post-hoc) Tukey HSD.
-
-\section{Tujuan Pembelajaran}\label{tujuan-pembelajaran}
-
-Setelah menyelesaikan praktikum ini, mahasiswa mampu:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Menjelaskan distribusi F dan melakukan uji F untuk membandingkan dua
-  varians.
-\item
-  Menjelaskan logika One-Way ANOVA: variasi antarkelompok vs dalam
-  kelompok.
-\item
-  Menguraikan variasi total menjadi SSB dan SSW, lalu menyusun tabel
-  ANOVA (SS, df, MS, F, p-value) secara manual dan dengan R.
-\item
-  Memeriksa asumsi ANOVA dan mengetahui alternatifnya (Welch ANOVA).
-\item
-  Menghitung besar efek (\(\eta^2\)) dan melakukan uji lanjut Tukey HSD
-  secara pengantar.
-\item
-  Menafsirkan dan melaporkan hasil ANOVA dalam konteks.
-\end{enumerate}
-
-\section{Peta Alur Belajar}\label{peta-alur-belajar}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-Tahap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Bagian
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fokus
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & Masalah Uji Berganda & Mengapa tidak memakai banyak uji t \\
-2 & Uji F & Distribusi F; rasio dua varians; \texttt{var.test()} \\
-3 & Logika ANOVA & Antarkelompok vs dalam kelompok \\
-4 & Dekomposisi Variasi & SST = SSB + SSW; perhitungan manual \\
-5 & Tabel ANOVA & SS, df, MS, F, p-value; \texttt{aov()} \\
-6 & Asumsi dan Alternatif & Normalitas residual, kesamaan varians, Welch
-ANOVA \\
-7 & Besar Efek dan Post-hoc & \(\eta^2\); Tukey HSD \\
-8--9 & Studi Kasus \& Latihan Mandiri & \texttt{chickwts};
-\texttt{PlantGrowth}; \texttt{InsectSprays} \\
-10--12 & Referensi Praktis & Kesalahan umum, cheat sheet R, glosarium \\
-\end{longtable}
-}
-
-Praktikum ini hanya menggunakan \textbf{base R} (tidak memerlukan
-instalasi paket tambahan, selain \texttt{knitr} yang sudah otomatis ada
-bersama Quarto/RStudio).
-
-\bookmarksetup{startatroot}
-
-\chapter{Masalah Uji Berganda}\label{masalah-uji-berganda}
+\section{Masalah Uji Berganda}\label{masalah-uji-berganda}
 
 Jika kita membandingkan \(k\) kelompok dengan uji t
 berpasangan-pasangan, banyaknya uji adalah \(\binom{k}{2}\), dan peluang
@@ -6780,12 +6699,10 @@ Banyak_uji_t   Satu_ANOVA
 Pendekatan 15 uji t ``menemukan'' perbedaan palsu jauh lebih sering dari
 5\%, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar 5\%.
 
-\bookmarksetup{startatroot}
-
-\chapter{Uji F: Membandingkan Dua
+\section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
-\section{Distribusi F}\label{distribusi-f}
+\subsection{Distribusi F}\label{distribusi-f}
 
 Jika dua sampel independen berasal dari populasi normal dengan varians
 sama, maka rasio varians sampelnya mengikuti distribusi F dengan dua
@@ -6820,7 +6737,7 @@ bebas}
 
 \end{figure}%
 
-\section{Contoh: Konsistensi Dua Mesin
+\subsection{Contoh: Konsistensi Dua Mesin
 Pengisi}\label{contoh-konsistensi-dua-mesin-pengisi}
 
 Sebuah pabrik membandingkan \textbf{konsistensi} (bukan rata-rata) dua
@@ -6892,11 +6809,9 @@ Peran terpenting distribusi F justru ada di ANOVA.
 
 \end{tcolorbox}
 
-\bookmarksetup{startatroot}
+\section{Logika One-Way ANOVA}\label{logika-one-way-anova}
 
-\chapter{Logika One-Way ANOVA}\label{logika-one-way-anova}
-
-\section{Hipotesis}\label{hipotesis}
+\subsection{Hipotesis}\label{hipotesis}
 
 Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 
@@ -6906,7 +6821,7 @@ Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 perbedaan di suatu tempat; uji lanjut (post-hoc) diperlukan untuk
 menunjukkan \emph{di mana}.
 
-\section{Antarkelompok vs Dalam
+\subsection{Antarkelompok vs Dalam
 Kelompok}\label{antarkelompok-vs-dalam-kelompok}
 
 Perhatikan dua skenario dengan mean kelompok yang sama persis:
@@ -6980,11 +6895,9 @@ Jika \(H_0\) benar, keduanya menaksir varians yang sama sehingga
 \(F \approx 1\). Nilai \(F\) yang jauh lebih besar dari 1 menjadi bukti
 melawan \(H_0\).
 
-\bookmarksetup{startatroot}
+\section{Dekomposisi Variasi}\label{dekomposisi-variasi}
 
-\chapter{Dekomposisi Variasi}\label{dekomposisi-variasi}
-
-\section{Rumus}\label{rumus}
+\subsection{Rumus}\label{rumus}
 
 Notasi: \(k\) kelompok, \(n_j\) observasi di kelompok \(j\),
 \(N = \sum n_j\), \(\bar{y}_j\) = mean kelompok \(j\), \(\bar{y}\) =
@@ -7021,7 +6934,7 @@ data terhadap mean kelompoknya sendiri & \(N - k\) \\
 
 \[\text{SST} = \text{SSB} + \text{SSW} \qquad df_T = df_B + df_W\]
 
-\section{Perhitungan Manual: Tiga Metode
+\subsection{Perhitungan Manual: Tiga Metode
 Belajar}\label{perhitungan-manual-tiga-metode-belajar}
 
 Lima belas mahasiswa diacak ke tiga metode belajar (masing-masing 5
@@ -7106,11 +7019,9 @@ Diskusi & 5 & 76 & -0.33 & 0.56 & 40 \\
 Proyek & 5 & 83 & 6.67 & 222.22 & 50 \\
 \end{longtable}
 
-\bookmarksetup{startatroot}
+\section{Tabel ANOVA}\label{tabel-anova}
 
-\chapter{Tabel ANOVA}\label{tabel-anova}
-
-\section{Menyusun Tabel}\label{menyusun-tabel}
+\subsection{Menyusun Tabel}\label{menyusun-tabel}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -7193,7 +7104,7 @@ Total & 571.3333 & 14 & NA & NA & NA \\
 [1] 3.885294
 \end{verbatim}
 
-\section{\texorpdfstring{Dengan
+\subsection{\texorpdfstring{Dengan
 \texttt{aov()}}{Dengan aov()}}\label{dengan-aov}
 
 \begin{Shaded}
@@ -7261,9 +7172,7 @@ t_kuadrat         F
  7.346939  7.346939 
 \end{verbatim}
 
-\bookmarksetup{startatroot}
-
-\chapter{Asumsi dan Alternatif}\label{asumsi-dan-alternatif}
+\section{Asumsi dan Alternatif}\label{asumsi-dan-alternatif}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -7350,7 +7259,7 @@ Bartlett's K-squared = 0.12404, df = 2, p-value = 0.9399
 Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa,
 dan rasio SD di bawah 2 -- asumsi terpenuhi secara wajar.
 
-\section{Welch ANOVA}\label{welch-anova}
+\subsection{Welch ANOVA}\label{welch-anova}
 
 Seperti uji t Welch, Welch ANOVA tidak mengasumsikan varians sama:
 
@@ -7382,11 +7291,9 @@ data:  skor and metode
 F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022
 \end{verbatim}
 
-\bookmarksetup{startatroot}
+\section{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
 
-\chapter{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
-
-\section{\texorpdfstring{Eta Squared
+\subsection{\texorpdfstring{Eta Squared
 (\(\eta^2\))}{Eta Squared (\textbackslash eta\^{}2)}}\label{eta-squared-eta2}
 
 \[\eta^2 = \frac{SSB}{SST}\]
@@ -7407,7 +7314,7 @@ lebih besar.
 
 Sekitar 74\% variasi skor tes dijelaskan oleh metode belajar.
 
-\section{Tukey HSD (Honestly Significant
+\subsection{Tukey HSD (Honestly Significant
 Difference)}\label{tukey-hsd-honestly-significant-difference}
 
 Setelah ANOVA menolak \(H_0\), Tukey HSD membandingkan \textbf{semua
@@ -7471,16 +7378,14 @@ lalu melaporkan satu pasangan yang ``signifikan'' -- adalah bentuk
 
 \end{tcolorbox}
 
-\bookmarksetup{startatroot}
-
-\chapter{\texorpdfstring{Studi Kasus Komprehensif: Pakan Anak Ayam
+\section{\texorpdfstring{Studi Kasus Komprehensif: Pakan Anak Ayam
 (\texttt{chickwts})}{Studi Kasus Komprehensif: Pakan Anak Ayam (chickwts)}}\label{studi-kasus-komprehensif-pakan-anak-ayam-chickwts}
 
 \textbf{Konteks:} Seorang peternak ingin mengetahui apakah jenis pakan
 memengaruhi berat anak ayam umur 6 minggu, dan pakan mana yang sebaiknya
 dipilih. Data: 71 anak ayam yang diacak ke 6 jenis pakan.
 
-\section{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi}
+\subsection{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -7534,7 +7439,7 @@ casein & 12 & 323.6 & 64.4 \\
 
 \end{figure}%
 
-\section{Langkah 2: Hipotesis dan
+\subsection{Langkah 2: Hipotesis dan
 ANOVA}\label{langkah-2-hipotesis-dan-anova}
 
 \(H_0\): rata-rata berat sama untuk keenam pakan; \(H_1\): setidaknya
@@ -7567,7 +7472,7 @@ eta_kuadrat
       0.542 
 \end{verbatim}
 
-\section{Langkah 3: Asumsi}\label{langkah-3-asumsi}
+\subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -7618,7 +7523,7 @@ data:  weight and feed
 F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08
 \end{verbatim}
 
-\section{Langkah 4: Tukey HSD}\label{langkah-4-tukey-hsd}
+\subsection{Langkah 4: Tukey HSD}\label{langkah-4-tukey-hsd}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -7677,7 +7582,7 @@ casein-sunflower & -5.333 & -71.087 & 60.421 & 1.000 \\
 
 \end{figure}%
 
-\section{Pertanyaan Diskusi dan
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-3}
 
 \textbf{1. Apakah jenis pakan berpengaruh terhadap berat?}
@@ -7707,17 +7612,15 @@ Karena ANOVA hanya menyatakan ``ada perbedaan di suatu tempat''.
 Keputusan praktis (pakan mana yang dipilih) membutuhkan uji lanjut dan
 besar selisih beserta selang kepercayaannya.
 
-\bookmarksetup{startatroot}
+\section{Latihan Mandiri}\label{latihan-mandiri-3}
 
-\chapter{Latihan Mandiri}\label{latihan-mandiri-3}
-
-\section{Latihan Utama: PlantGrowth}\label{latihan-utama-plantgrowth}
+\subsection{Latihan Utama: PlantGrowth}\label{latihan-utama-plantgrowth}
 
 Dataset \texttt{PlantGrowth} berisi berat kering (\texttt{weight}) 30
 tanaman dari tiga kelompok: kontrol (\texttt{ctrl}) dan dua perlakuan
 (\texttt{trt1}, \texttt{trt2}).
 
-\subsection{Tugas 1: Ringkasan dan visualisasi per
+\subsubsection{Tugas 1: Ringkasan dan visualisasi per
 kelompok}\label{tugas-1-ringkasan-dan-visualisasi-per-kelompok}
 
 \begin{Shaded}
@@ -7764,7 +7667,7 @@ trt2 & 10 & 5.526 & 0.443 \\
 
 \end{figure}%
 
-\subsection{Tugas 2: Hitung SSB, SSW, SST, dan F secara
+\subsubsection{Tugas 2: Hitung SSB, SSW, SST, dan F secara
 manual}\label{tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual}
 
 \begin{Shaded}
@@ -7782,8 +7685,8 @@ manual}\label{tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual}
  3.7663 10.4921 14.2584  4.8461  0.0159 
 \end{verbatim}
 
-\subsection{\texorpdfstring{Tugas 3: Periksa dengan \texttt{aov()} dan
-periksa
+\subsubsection{\texorpdfstring{Tugas 3: Periksa dengan \texttt{aov()}
+dan periksa
 asumsi}{Tugas 3: Periksa dengan aov() dan periksa asumsi}}\label{tugas-3-periksa-dengan-aov-dan-periksa-asumsi}
 
 \begin{Shaded}
@@ -7811,7 +7714,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 [1] 1.79
 \end{verbatim}
 
-\subsection{Tugas 4: Uji lanjut Tukey
+\subsubsection{Tugas 4: Uji lanjut Tukey
 HSD}\label{tugas-4-uji-lanjut-tukey-hsd}
 
 \begin{Shaded}
@@ -7833,7 +7736,7 @@ trt2-ctrl  0.494 -0.1972161 1.1852161 0.1979960
 trt2-trt1  0.865  0.1737839 1.5562161 0.0120064
 \end{verbatim}
 
-\subsection{Tugas 5: Tuliskan
+\subsubsection{Tugas 5: Tuliskan
 kesimpulan}\label{tugas-5-tuliskan-kesimpulan}
 
 \textbf{Jawaban:} ANOVA menunjukkan perbedaan rata-rata berat
@@ -7931,7 +7834,7 @@ bermean besar juga bervarians besar (khas data hitungan). Dua solusi:
 menstabilkan varians. Keduanya menunjukkan perbedaan yang sangat
 signifikan antarjenis insektisida.
 
-\section{Latihan Tambahan
+\subsection{Latihan Tambahan
 (Self-Check)}\label{latihan-tambahan-self-check-3}
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
@@ -8017,9 +7920,7 @@ sebagai ``temuan penting''. Kritik praktik ini.
 \end{Highlighting}
 \end{Shaded}
 
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Umum dalam Uji F dan
+\section{Kesalahan Umum dalam Uji F dan
 ANOVA}\label{kesalahan-umum-dalam-uji-f-dan-anova}
 
 \begin{enumerate}
@@ -8058,9 +7959,7 @@ ANOVA}\label{kesalahan-umum-dalam-uji-f-dan-anova}
   df: \(F(k-1,\, N-k)\).
 \end{enumerate}
 
-\bookmarksetup{startatroot}
-
-\chapter{Cheat Sheet: Fungsi R yang
+\section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-3}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -8103,9 +8002,7 @@ menurut median \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
-
-\chapter{Glosarium Istilah}\label{glosarium-istilah-3}
+\section{Glosarium Istilah}\label{glosarium-istilah-3}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8147,9 +8044,7 @@ sekumpulan uji \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
-
-\chapter{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-3}
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-3}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -8178,9 +8073,7 @@ faktor} sekaligus -- misalnya jenis suplemen dan dosis pada
 konsep \textbf{interaksi}: efek satu faktor yang bergantung pada taraf
 faktor lainnya.
 
-\bookmarksetup{startatroot}
-
-\chapter{Referensi Pendukung}\label{referensi-pendukung-3}
+\section{Referensi Pendukung}\label{referensi-pendukung-3}
 
 Materi ini merangkum topik uji F dan analisis varians satu arah (\emph{F
 test and one-way ANOVA}) yang umum dibahas pada buku teks pengantar
@@ -8206,101 +8099,9 @@ pemahaman dengan merujuk pada:
 
 \bookmarksetup{startatroot}
 
-\chapter{Pendahuluan}\label{pendahuluan-1}
+\chapter{Practicum 13: Two-Way ANOVA}\label{practicum-13-two-way-anova}
 
-\textbf{Program Studi:} Data Science\\
-\textbf{Konteks Sesi:} Pertemuan 13 -- Two-Way ANOVA
-
-Sebuah tim pemasaran ingin tahu apakah \textbf{format iklan} (video atau
-gambar) memengaruhi tingkat klik, dan apakah \textbf{platform}
-(Instagram, TikTok, YouTube) juga berpengaruh. Mereka bisa menjalankan
-dua One-Way ANOVA terpisah -- tetapi itu akan melewatkan pertanyaan yang
-paling menarik: \emph{apakah format terbaik bergantung pada
-platformnya?} Mungkin video unggul di TikTok, tetapi gambar sama baiknya
-di Instagram.
-
-\textbf{Two-Way ANOVA} menganalisis \textbf{dua faktor} sekaligus
-terhadap satu variabel dependen numerik, dan menjawab tiga pertanyaan
-dalam satu analisis:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Apakah faktor A berpengaruh? (efek utama A)
-\item
-  Apakah faktor B berpengaruh? (efek utama B)
-\item
-  Apakah pengaruh A bergantung pada taraf B? (\textbf{efek interaksi} A
-  × B)
-\end{enumerate}
-
-\section{Tujuan Pembelajaran}\label{tujuan-pembelajaran-1}
-
-Setelah menyelesaikan praktikum ini, mahasiswa mampu:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Menjelaskan desain faktorial dua faktor, variabel dependen, sel, dan
-  replikasi.
-\item
-  Membedakan efek utama dan efek interaksi, serta membacanya dari plot
-  interaksi.
-\item
-  Menguraikan variasi total menjadi SSA, SSB, SSAB, dan SSE, lalu
-  menyusun tabel Two-Way ANOVA secara manual dan dengan \texttt{aov()}.
-\item
-  Menafsirkan hasil dengan urutan yang benar: interaksi dahulu, baru
-  efek utama.
-\item
-  Melakukan analisis lanjutan: \emph{simple effects} dan Tukey HSD pada
-  kombinasi sel.
-\item
-  Memeriksa asumsi dan memahami isu data tidak seimbang.
-\end{enumerate}
-
-\section{Peta Alur Belajar}\label{peta-alur-belajar-1}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3182}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-Tahap
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Bagian
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Fokus
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-1 & Konsep Desain Faktorial & Dua faktor, satu variabel dependen, sel,
-replikasi \\
-2 & Efek Utama dan Interaksi & Plot interaksi; empat pola khas \\
-3 & Model dan Dekomposisi & SST = SSA + SSB + SSAB + SSE \\
-4 & Tabel ANOVA & Perhitungan manual dan
-\texttt{aov(y\ \textasciitilde{}\ A\ *\ B)} \\
-5 & Menafsirkan & Interaksi dahulu; simple effects; Tukey \\
-6 & Asumsi dan Data Tidak Seimbang & Residual; urutan faktor \\
-7--8 & Studi Kasus \& Latihan Mandiri & \texttt{ToothGrowth};
-\texttt{warpbreaks} \\
-9--11 & Referensi Praktis & Kesalahan umum, cheat sheet R, glosarium \\
-\end{longtable}
-}
-
-Praktikum ini hanya menggunakan \textbf{base R} (tidak memerlukan
-instalasi paket tambahan, selain \texttt{knitr} yang sudah otomatis ada
-bersama Quarto/RStudio).
-
-\bookmarksetup{startatroot}
-
-\chapter{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
+\section{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8418,12 +8219,10 @@ Gambar & TikTok & 1 & 2.26 \\
   Video          5      5       5
 \end{verbatim}
 
-\bookmarksetup{startatroot}
-
-\chapter{Efek Utama dan Efek
+\section{Efek Utama dan Efek
 Interaksi}\label{efek-utama-dan-efek-interaksi}
 
-\section{Tabel Mean Sel dan Mean
+\subsection{Tabel Mean Sel dan Mean
 Marginal}\label{tabel-mean-sel-dan-mean-marginal}
 
 \begin{Shaded}
@@ -8506,7 +8305,7 @@ Keunggulan video jauh lebih besar di TikTok daripada di Instagram.
 Selisih yang berubah-ubah antartaraf faktor lain inilah tanda
 \textbf{interaksi}.
 
-\section{Plot Interaksi}\label{plot-interaksi}
+\subsection{Plot Interaksi}\label{plot-interaksi}
 
 Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor
 A, di sepanjang taraf faktor B.
@@ -8536,7 +8335,7 @@ A, di sepanjang taraf faktor B.
 garis \textbf{tidak sejajar} (melebar, menyempit, atau bersilangan) =
 ada interaksi.
 
-\section{Empat Pola Khas}\label{empat-pola-khas}
+\subsection{Empat Pola Khas}\label{empat-pola-khas}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -8575,12 +8374,10 @@ Pada pola \textbf{bersilangan}, rata-rata marginal A1 dan A2
 berpengaruh, hanya arahnya berbalik menurut taraf B. Inilah alasan
 \textbf{interaksi harus diperiksa sebelum menafsirkan efek utama}.
 
-\bookmarksetup{startatroot}
-
-\chapter{Model dan Dekomposisi
+\section{Model dan Dekomposisi
 Variasi}\label{model-dan-dekomposisi-variasi}
 
-\section{Model Two-Way ANOVA}\label{model-two-way-anova}
+\subsection{Model Two-Way ANOVA}\label{model-two-way-anova}
 
 \[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]
 
@@ -8588,7 +8385,7 @@ dengan \(\alpha_i\) = efek taraf ke-\(i\) faktor A, \(\beta_j\) = efek
 taraf ke-\(j\) faktor B, \((\alpha\beta)_{ij}\) = efek interaksi, dan
 \(\varepsilon_{ijk}\) = galat acak.
 
-\section{Tiga Pasang Hipotesis}\label{tiga-pasang-hipotesis}
+\subsection{Tiga Pasang Hipotesis}\label{tiga-pasang-hipotesis}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8616,7 +8413,7 @@ setiap taraf B) & Setidaknya satu \((\alpha\beta)_{ij} \neq 0\) \\
 \end{longtable}
 }
 
-\section{Dekomposisi (Desain
+\subsection{Dekomposisi (Desain
 Seimbang)}\label{dekomposisi-desain-seimbang}
 
 Notasi: \(\bar{y}\) = grand mean; \(\bar{y}_{i\cdot}\) = mean taraf
@@ -8658,11 +8455,9 @@ Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang
 diprediksi oleh efek utama saja
 (\(\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}\)).
 
-\bookmarksetup{startatroot}
+\section{Tabel Two-Way ANOVA}\label{tabel-two-way-anova}
 
-\chapter{Tabel Two-Way ANOVA}\label{tabel-two-way-anova}
-
-\section{Perhitungan Manual}\label{perhitungan-manual}
+\subsection{Perhitungan Manual}\label{perhitungan-manual}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -8760,7 +8555,7 @@ Format x Platform & 2 & 3.0556 & 1.5278 & 14.9520 & 0.0001 \\
 Residual & 24 & 2.4524 & 0.1022 & NA & NA \\
 \end{longtable}
 
-\section{\texorpdfstring{Dengan
+\subsection{\texorpdfstring{Dengan
 \texttt{aov()}}{Dengan aov()}}\label{dengan-aov-1}
 
 Notasi formula \texttt{A\ *\ B} adalah singkatan dari
@@ -8785,7 +8580,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 Hasilnya identik dengan perhitungan manual.
 
-\section{Besar Efek: Partial Eta
+\subsection{Besar Efek: Partial Eta
 Squared}\label{besar-efek-partial-eta-squared}
 
 Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan
@@ -8805,12 +8600,10 @@ sebuah efek, dari variasi efek itu ditambah galat.
     0.755     0.358     0.555 
 \end{verbatim}
 
-\bookmarksetup{startatroot}
-
-\chapter{Menafsirkan Hasil Two-Way
+\section{Menafsirkan Hasil Two-Way
 ANOVA}\label{menafsirkan-hasil-two-way-anova}
 
-\section{Urutan Menafsirkan}\label{urutan-menafsirkan}
+\subsection{Urutan Menafsirkan}\label{urutan-menafsirkan}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -8843,7 +8636,7 @@ daripada gambar'' (efek utama) tidak salah secara rata-rata, tetapi
 \textbf{tidak lengkap}: keunggulan video sangat besar di TikTok, sedang
 di YouTube, dan kecil di Instagram.
 
-\section{Simple Effects: Efek Format di Setiap
+\subsection{Simple Effects: Efek Format di Setiap
 Platform}\label{simple-effects-efek-format-di-setiap-platform}
 
 Salah satu cara sederhana adalah menguji efek format di dalam setiap
@@ -8922,7 +8715,7 @@ TikTok & 1.830 & 9.0518 & 0.0000 & 0.0000 \\
 YouTube & 0.904 & 4.4715 & 0.0002 & 0.0005 \\
 \end{longtable}
 
-\section{Tukey HSD pada Kombinasi
+\subsection{Tukey HSD pada Kombinasi
 Sel}\label{tukey-hsd-pada-kombinasi-sel}
 
 \begin{Shaded}
@@ -8990,12 +8783,10 @@ dari kombinasi lainnya. Di Instagram, format gambar dan video tidak jauh
 berbeda, sehingga produksi video yang lebih mahal mungkin tidak sepadan
 di platform tersebut.
 
-\bookmarksetup{startatroot}
-
-\chapter{Asumsi dan Data Tidak
+\section{Asumsi dan Data Tidak
 Seimbang}\label{asumsi-dan-data-tidak-seimbang}
 
-\section{Asumsi}\label{asumsi}
+\subsection{Asumsi}\label{asumsi}
 
 Asumsinya sama dengan One-Way ANOVA, diterapkan pada \textbf{setiap
 sel}: observasi independen, residual kira-kira normal, dan varians
@@ -9046,7 +8837,7 @@ hanya dapat menguji efek utama dengan mengasumsikan tidak ada interaksi.
 
 \end{tcolorbox}
 
-\section{Data Tidak Seimbang: Urutan Faktor
+\subsection{Data Tidak Seimbang: Urutan Faktor
 Berpengaruh}\label{data-tidak-seimbang-urutan-faktor-berpengaruh}
 
 Pada desain \textbf{seimbang}, SS setiap efek tidak bergantung pada
@@ -9089,9 +8880,7 @@ fungsi \texttt{Anova()} dari paket \texttt{car}) -- di luar cakupan
 praktikum ini. Pesan pentingnya: rancang studi seimbang bila
 memungkinkan, dan laporkan jenis SS yang dipakai.
 
-\bookmarksetup{startatroot}
-
-\chapter{\texorpdfstring{Studi Kasus Komprehensif: Vitamin C dan
+\section{\texorpdfstring{Studi Kasus Komprehensif: Vitamin C dan
 Pertumbuhan Gigi
 (\texttt{ToothGrowth})}{Studi Kasus Komprehensif: Vitamin C dan Pertumbuhan Gigi (ToothGrowth)}}\label{studi-kasus-komprehensif-vitamin-c-dan-pertumbuhan-gigi-toothgrowth}
 
@@ -9104,7 +8893,7 @@ kombinasi berisi 10 marmut -- desain faktorial 2 × 3 yang seimbang.
 \textbf{Pertanyaan:} apakah cara pemberian dan dosis memengaruhi
 pertumbuhan, dan apakah pengaruh cara pemberian bergantung pada dosis?
 
-\section{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi-1}
+\subsection{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi-1}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9184,7 +8973,7 @@ VC & 7.98 & 16.77 & 26.14 \\
 
 \end{figure}%
 
-\section{Langkah 2: Two-Way ANOVA}\label{langkah-2-two-way-anova}
+\subsection{Langkah 2: Two-Way ANOVA}\label{langkah-2-two-way-anova}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9215,7 +9004,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
     0.224     0.773     0.132 
 \end{verbatim}
 
-\section{Langkah 3: Asumsi}\label{langkah-3-asumsi-1}
+\subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi-1}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9252,7 +9041,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 [1] 1.91
 \end{verbatim}
 
-\section{Langkah 4: Simple Effects Cara Pemberian di Setiap
+\subsection{Langkah 4: Simple Effects Cara Pemberian di Setiap
 Dosis}\label{langkah-4-simple-effects-cara-pemberian-di-setiap-dosis}
 
 \begin{Shaded}
@@ -9326,7 +9115,7 @@ Dosis}\label{langkah-4-simple-effects-cara-pemberian-di-setiap-dosis}
 2 & -0.08 & -0.0493 & 0.9609 & 1.0000 \\
 \end{longtable}
 
-\section{Pertanyaan Diskusi dan
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-4}
 
 \textbf{1. Apa hasil uji interaksi, dan apa artinya?}
@@ -9355,11 +9144,9 @@ Jika dosis rendah--sedang yang dipakai, pilih jus jeruk. Pada dosis
 tinggi, cara pemberian tidak lagi menentukan, sehingga pilihan dapat
 didasarkan pada biaya atau kemudahan.
 
-\bookmarksetup{startatroot}
+\section{Latihan Mandiri}\label{latihan-mandiri-4}
 
-\chapter{Latihan Mandiri}\label{latihan-mandiri-4}
-
-\section{\texorpdfstring{Latihan Utama:
+\subsection{\texorpdfstring{Latihan Utama:
 \texttt{warpbreaks}}{Latihan Utama: warpbreaks}}\label{latihan-utama-warpbreaks}
 
 Dataset \texttt{warpbreaks} mencatat jumlah benang putus
@@ -9367,7 +9154,7 @@ Dataset \texttt{warpbreaks} mencatat jumlah benang putus
 B) dan tiga tingkat tegangan (\texttt{tension}: L, M, H), masing-masing
 9 ulangan.
 
-\subsection{Tugas 1: Periksa desain dan buat tabel mean
+\subsubsection{Tugas 1: Periksa desain dan buat tabel mean
 sel}\label{tugas-1-periksa-desain-dan-buat-tabel-mean-sel}
 
 \begin{Shaded}
@@ -9420,7 +9207,7 @@ A & 44.56 & 24.00 & 24.56 \\
 B & 28.22 & 28.78 & 18.78 \\
 \end{longtable}
 
-\subsection{Tugas 2: Buat plot interaksi dan duga ada tidaknya
+\subsubsection{Tugas 2: Buat plot interaksi dan duga ada tidaknya
 interaksi}\label{tugas-2-buat-plot-interaksi-dan-duga-ada-tidaknya-interaksi}
 
 \begin{Shaded}
@@ -9447,7 +9234,8 @@ interaksi}\label{tugas-2-buat-plot-interaksi-dan-duga-ada-tidaknya-interaksi}
 lebih banyak putus, sedangkan pada tegangan sedang wol B sedikit lebih
 banyak. Ada indikasi interaksi.
 
-\subsection{\texorpdfstring{Tugas 3: Jalankan Two-Way ANOVA dan hitung
+\subsubsection{\texorpdfstring{Tugas 3: Jalankan Two-Way ANOVA dan
+hitung
 \(\eta^2_p\)}{Tugas 3: Jalankan Two-Way ANOVA dan hitung \textbackslash eta\^{}2\_p}}\label{tugas-3-jalankan-two-way-anova-dan-hitung-eta2_p}
 
 \begin{Shaded}
@@ -9479,7 +9267,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
        0.073        0.261        0.149 
 \end{verbatim}
 
-\subsection{Tugas 4: Periksa asumsi}\label{tugas-4-periksa-asumsi}
+\subsubsection{Tugas 4: Periksa asumsi}\label{tugas-4-periksa-asumsi}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -9521,10 +9309,10 @@ membesar pada nilai \emph{fitted} yang besar (data hitungan). Rasio SD
 antarsel melebihi 2. Hasil perlu dikonfirmasi, misalnya dengan
 transformasi akar kuadrat atau log.
 
-\subsection{Tugas 5: Tukey HSD untuk tegangan di setiap jenis
+\subsubsection{Tugas 5: Tukey HSD untuk tegangan di setiap jenis
 wol}\label{tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol}
 
-```pdz id=``w8k3pa'' \#\textbar{} label: tugas5-tukey-wb
+```wck id=``w8k3pa'' \#\textbar{} label: tugas5-tukey-wb
 
 \bookmarksetup{startatroot}
 
@@ -9576,7 +9364,7 @@ Perbandingan Tegangan di Dalam Tiap Jenis Wol'' )
 
 **Jawaban:** untuk wol A, menaikkan tegangan dari rendah ke sedang atau tinggi menurunkan benang putus secara signifikan. Untuk wol B, tidak ada perbedaan antartegangan yang signifikan (semua *p adj* $> 0{,}05$), meskipun tegangan tinggi cenderung paling sedikit putus. Efek tegangan bergantung pada jenis wol – inilah interaksi.
 
-### Tugas 6 (Tantangan): Ulangi dengan transformasi log
+#### Tugas 6 (Tantangan): Ulangi dengan transformasi log
 
 
 ::: {.cell}
@@ -9603,7 +9391,7 @@ membesar, sekitar 0,047). Temuan utama bertahan, tetapi bukti interaksi
 tidak sekuat yang tampak pada skala asli -- contoh mengapa pemeriksaan
 asumsi penting sebelum menarik kesimpulan tegas.
 
-\section{Latihan Tambahan
+\subsection{Latihan Tambahan
 (Self-Check)}\label{latihan-tambahan-self-check-4}
 
 Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
@@ -9668,9 +9456,7 @@ dapat menguji interaksi?
 \end{Highlighting}
 \end{Shaded}
 
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Umum dalam Two-Way
+\section{Kesalahan Umum dalam Two-Way
 ANOVA}\label{kesalahan-umum-dalam-two-way-anova}
 
 \begin{enumerate}
@@ -9707,9 +9493,7 @@ ANOVA}\label{kesalahan-umum-dalam-two-way-anova}
   interaksi, dan \(\eta^2_p\).
 \end{enumerate}
 
-\bookmarksetup{startatroot}
-
-\chapter{Cheat Sheet: Fungsi R yang
+\section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-4}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -9748,9 +9532,7 @@ interaksi \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
-
-\chapter{Glosarium Istilah}\label{glosarium-istilah-4}
+\section{Glosarium Istilah}\label{glosarium-istilah-4}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -9790,9 +9572,7 @@ formula \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
-
-\chapter{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-4}
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-4}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -9821,9 +9601,7 @@ mengukur beberapa respons sekaligus -- misalnya waktu penyelesaian
 tugas, skor kepuasan, dan jumlah kesalahan pengguna? Pertemuan 14
 memperkenalkan \textbf{MANOVA}.
 
-\bookmarksetup{startatroot}
-
-\chapter{Referensi Pendukung}\label{referensi-pendukung-4}
+\section{Referensi Pendukung}\label{referensi-pendukung-4}
 
 Materi ini merangkum topik analisis varians dua arah (\emph{two-way
 ANOVA and factorial designs}) yang umum dibahas pada buku teks pengantar
